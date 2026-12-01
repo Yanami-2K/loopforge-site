@@ -1,0 +1,73 @@
+.reader-edition .article-multi-repo-practice > h2:first-child {
+  margin-top: 0;
+}
+
+.reader-edition .article-multi-repo-practice h2 {
+  padding-top: 18px;
+  border-top: 1px solid #cdd0d6;
+}
+
+.article-multi-repo-practice figure img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  border: 1px solid #d1d4da;
+}
+
+.article-multi-repo-practice .table-wrap {
+  max-width: 100%;
+}
+
+.article-multi-repo-practice .table-wrap table {
+  min-width: 560px;
+}
+
+.article-multi-repo-practice .bp-pre {
+  margin: 16px 0 26px;
+  overflow: hidden;
+  border: 1px solid #303a48;
+  border-radius: 12px;
+  background: #151a22;
+}
+
+.article-multi-repo-practice pre {
+  margin: 0;
+  padding: 18px;
+  overflow: auto;
+  color: #edf1f7;
+  background: #151a22;
+  font: 400 13px/1.72 var(--mono);
+  tab-size: 2;
+  white-space: pre;
+}
+
+.article-multi-repo-practice pre code {
+  padding: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+}
+
+.article-multi-repo-practice details > .bp-pre {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid #303a48;
+  border-radius: 0 0 12px 12px;
+}
+
+.article-multi-repo-practice details[open] > summary {
+  border-bottom: 1px solid var(--rule);
+}
+
+.article-multi-repo-practice figcaption {
+  text-align: left;
+}
+
+@media (max-width: 600px) {
+  .article-multi-repo-practice pre {
+    padding: 15px;
+    font-size: 12px;
+  }
+}

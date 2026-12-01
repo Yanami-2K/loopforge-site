@@ -1,5 +1,17 @@
 [
   {
+    "slug": "multi-repo-end-to-end-delivery",
+    "title": "LoopForge 多仓实战：搭建一条可复用的端到端交付流程",
+    "title_en": "LoopForge multi-repository practice: build a reusable end-to-end delivery workflow",
+    "summary": "以 Web、API 和 E2E 三个仓库为例，通过统一运行环境、六类角色、父子 SOP、确定性验证与人工验收，把一次真实需求推进到三个可评审 PR。",
+    "summary_en": "Coordinate Web, API and E2E repositories through a shared environment, specialized roles, reusable parent and child SOPs, deterministic validation, human approval and three reviewable PRs.",
+    "date": "2026-12-01",
+    "author": "LoopForge 团队",
+    "tag": "tutorial",
+    "minutes": 30,
+    "cover": "multi-repo-end-to-end-delivery/img/cover-2.35.png"
+  },
+  {
     "slug": "from-personal-agent-to-team-loop",
     "title": "从个人 Agent 到团队 Loop：LoopForge 如何让团队工作流在云端持续运行",
     "title_en": "From personal agents to a team loop: how LoopForge keeps team workflows running in the cloud",

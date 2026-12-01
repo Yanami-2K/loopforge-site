@@ -6,8 +6,17 @@
   <atom:link href="https://loopforge.cn/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>LoopForge 上手教程、团队落地实践与社区案例。</description>
   <language>zh-CN</language>
-  <lastBuildDate>Fri, 20 Nov 2026 08:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 01 Dec 2026 08:00:00 +0000</lastBuildDate>
   <image><url>https://loopforge.cn/favicon.svg</url><title>LoopForge 博客</title><link>https://loopforge.cn/blog/</link></image>
+  <item>
+   <title>LoopForge 多仓实战：搭建一条可复用的端到端交付流程</title>
+   <link>https://loopforge.cn/blog/multi-repo-end-to-end-delivery/</link>
+   <guid isPermaLink="true">https://loopforge.cn/blog/multi-repo-end-to-end-delivery/</guid>
+   <pubDate>Tue, 01 Dec 2026 08:00:00 +0000</pubDate>
+   <dc:creator>LoopForge 团队</dc:creator>
+   <description>以 Web、API 和 E2E 三个仓库为例，通过统一运行环境、六类角色、父子 SOP、确定性验证与人工验收，把一次真实需求推进到三个可评审 PR。</description>
+   <enclosure url="https://loopforge.cn/blog/multi-repo-end-to-end-delivery/img/cover-2.35.png" length="1014782" type="image/png"/>
+  </item>
   <item>
    <title>从个人 Agent 到团队 Loop：LoopForge 如何让团队工作流在云端持续运行</title>
    <link>https://loopforge.cn/blog/from-personal-agent-to-team-loop/</link>

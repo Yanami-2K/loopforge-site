@@ -72,7 +72,7 @@ function build() {
   const arrow = `<span class="ar">${ic('arrow')}</span>`, past = R !== D.releases[0];
 
   document.getElementById('app').innerHTML = `
-  <header class="nav"><i class="nprog"></i><div class="nbar"><a class="brand" href="${withLang('../')}">${LOGO(1)}<span>LoopForge</span></a><span class="sp"></span>
+  <header class="nav"><i class="nprog"></i><div class="nbar"><a class="brand" href="${withLang('../')}">${LOGO(1)}${LF_NAV.wordmark('../', 'light')}</a><span class="sp"></span>
    ${LF_NAV.links({ L, root: '../', page: 'roadmap' })}
    ${LF_NAV.language(L)}
    <a class="ghs" href="${GH}" target="_blank" rel="noopener" aria-label="GitHub"><span class="gsw"><span class="g1">${GHM}</span><span class="g2">${STAR}</span><i class="sk s1">${SPK}</i><i class="sk s2">${SPK}</i></span><span class="gtx">GitHub</span><span class="gct" hidden></span></a><a class="btn-k sm" href="${withLang('../demo/')}">${u.try}${arrow}</a>${LF_NAV.menu(L)}</div></header>
@@ -108,7 +108,7 @@ function build() {
     <div class="cta rv" data-d="300"><a class="btn-k" href="${GH}/issues/new/choose" target="_blank" rel="noopener">${ic('plus')}${u.cta.ask}${arrow}</a><a class="btn-t" href="${GH}/issues" target="_blank" rel="noopener">${GHM}${u.cta.issues}${arrow}</a></div>
    </section>
   </main>
-  <footer class="ft"><a class="brand" href="${withLang('../')}">${LOGO(1)}<span>LoopForge</span></a><span>${u.foot} · <a href="${GH}" target="_blank" rel="noopener">github.com/Tencent/LoopForge</a></span></footer>
+  <footer class="ft"><a class="brand" href="${withLang('../')}">${LOGO(1)}${LF_NAV.wordmark('../', 'light')}</a><span>${u.foot} · <a href="${GH}" target="_blank" rel="noopener">github.com/Tencent/LoopForge</a></span></footer>
   <div class="rm-dlg" id="rmDlg" hidden><div class="rm-scrim"></div><div class="rm-panel" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="rmDlgT"></div></div>`;
 
   bind();

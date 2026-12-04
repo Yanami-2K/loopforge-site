@@ -92,7 +92,7 @@ ${CH.map(([t,a,b,c,d],i)=>`<li><button type="button" data-i="${i}"><span class="
 <div class="row"><span>$</span><code>git clone ${GH}.git && cd LoopForge</code></div><div class="row"><span>$</span><code>bash scripts/install.sh</code></div></div>
 <div class="cta"><a class="btn-k" href="${docs}">${Z('使用文档','Read docs')}<span class="ar">${I.arrow}</span></a><a class="btn-t" href="${home}">${Z('回到首页','Back to home')}<span class="ar">${I.arrow}</span></a></div></section>
 </main>
-<footer class="ft"><a class="brand" href="${home}">${LOGO()}<span>LoopForge</span></a><span>${Z('LoopForge 由腾讯开源，遵循 MIT 协议','LoopForge is open-sourced by Tencent under the MIT License')} · <a href="${GH}" target="_blank" rel="noopener">github.com/Tencent/LoopForge</a></span></footer>`;
+<footer class="ft"><a class="brand" href="${home}">${LOGO()}${LF_NAV.wordmark('../', 'light')}</a><span>${Z('LoopForge 由腾讯开源，遵循 MIT 协议','LoopForge is open-sourced by Tencent under the MIT License')} · <a href="${GH}" target="_blank" rel="noopener">github.com/Tencent/LoopForge</a></span></footer>`;
 
 
 const $=s=>app.querySelector(s);

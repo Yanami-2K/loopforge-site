@@ -93,10 +93,16 @@ function language(L) {
   const zh = L === 'zh';
   return `<div class="lang" role="group" aria-label="${zh ? '切换语言' : 'Switch language'}"><button type="button" data-l="zh" lang="zh-CN" aria-label="中文" aria-pressed="${L === 'zh'}">中文</button><span class="lang-slash" aria-hidden="true">/</span><button type="button" data-l="en" lang="en" aria-label="English" aria-pressed="${L === 'en'}">EN</button></div>`;
 }
+function wordmark(root, tone) {
+  const base = root + 'site/brand/';
+  const still = base + 'logo-horizontal-color-on-' + tone + '.svg';
+  const motion = base + 'od7-logo-' + tone + '-animated.svg';
+  return `<picture class="lf-word-picture"><source media="(prefers-reduced-motion: reduce)" srcset="${still}"><img class="lf-word" src="${still}" data-still="${still}" data-motion="${motion}" alt="LoopForge"></picture>`;
+}
 function header({L, root, page, searchLabel}) {
   const q = L === 'en' ? '?lang=en' : '';
   const zh = L === 'zh';
-  return `<header class="nav"><i class="nprog"></i><div class="nbar"><a class="brand" href="${root}${q}">${LOGO(1)}<span>LoopForge</span></a><span class="sp"></span>
+  return `<header class="nav"><i class="nprog"></i><div class="nbar"><a class="brand" href="${root}${q}">${LOGO(1)}${wordmark(root, 'light')}</a><span class="sp"></span>
    ${links({L, root, page})}
    ${language(L)}
    <a class="ghs" href="https://github.com/Tencent/LoopForge" target="_blank" rel="noopener" aria-label="GitHub"><span class="gsw"><span class="g1">${GHM}</span><span class="g2">${STAR}</span><i class="sk s1">${SPK}</i><i class="sk s2">${SPK}</i></span><span class="gtx">GitHub</span><span class="gct" hidden></span></a><a class="btn-k sm" href="${page === 'demo' ? '#deploy' : root + 'demo/' + q}">${page === 'demo' ? (zh ? '快速部署' : 'Self-host') : T[L].demo}<span class="ar">${ic('arrow')}</span></a>${searchLabel ? `<button type="button" class="nav-search" aria-label="${searchLabel}">${ic('search')}<span>${zh ? '搜索' : 'Search'}</span></button>` : ''}${menu(L)}</div></header>`;
@@ -109,5 +115,5 @@ function stars() {
   }).catch(() => {});
 }
 
-return { links, menu, bind, sync, header, language, logo: LOGO, stars };
+return { links, menu, bind, sync, header, language, logo: LOGO, wordmark, stars };
 })();

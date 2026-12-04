@@ -51,7 +51,7 @@ const head = (h, em, tag, cls = '') => `<${tag} class="h ${cls}">${h.split('<br>
 const fmtDate = d => { const [y, m, dd] = d.split('-').map(Number); return L === 'zh' ? `${y} 年 ${m} 月 ${dd} 日` : new Date(Date.UTC(y, m - 1, dd)).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }); };
 
 /* ---------- shared chrome ---------- */
-const footHTML = () => `<footer class="ft"><a class="brand" href="${ROOT}${q()}">${LF_NAV.logo(1)}<span>LoopForge</span></a><span>${U[L].foot} · ${Z('非官方社区介绍页', 'Unofficial community introduction')} · <a href="${ROOT}LICENSE">MIT</a> · <a href="${GH}" target="_blank" rel="noopener">github.com/Tencent/LoopForge</a> · <a href="${FEED}">RSS</a> · <a href="${ROOT}site/home/ASSETS.md">NASA / Artemis II</a></span></footer>`;
+const footHTML = () => `<footer class="ft"><a class="brand" href="${ROOT}${q()}">${LF_NAV.logo(1)}${LF_NAV.wordmark(ROOT, 'light')}</a><span>${U[L].foot} · ${Z('非官方社区介绍页', 'Unofficial community introduction')} · <a href="${ROOT}LICENSE">MIT</a> · <a href="${GH}" target="_blank" rel="noopener">github.com/Tencent/LoopForge</a> · <a href="${FEED}">RSS</a> · <a href="${ROOT}site/home/ASSETS.md">NASA / Artemis II</a></span></footer>`;
 
 function chrome() {
   const nav = document.getElementById('nav'), foot = document.getElementById('foot');

@@ -70,6 +70,7 @@ function build() {
   document.title = u.title;
   const md = document.querySelector('meta[name=description]'); if (md) md.content = u.desc;
   const arrow = `<span class="ar">${ic('arrow')}</span>`, past = R !== D.releases[0];
+  const columns = ORDER.filter(status => R[status].length);
 
   document.getElementById('app').innerHTML = `
   <header class="nav"><i class="nprog"></i><div class="nbar"><a class="brand" href="${withLang('../')}">${LOGO(1)}<span>LoopForge</span></a><span class="sp"></span>
@@ -86,7 +87,7 @@ function build() {
        <ul class="rm-vl" role="listbox" aria-label="${u.pick}" hidden>${D.releases.map((r, i) => `<li role="option" tabindex="-1" data-v="${esc(r.v)}" aria-selected="${r === R}"><b>${esc(r.v)}</b><span>${r.date}</span>${i === 0 ? `<i>${u.latest}</i>` : r.pre ? `<i>${u.pre}</i>` : ''}</li>`).join('')}</ul>
       </div>
       <span class="rm-vm"><i class="led"></i>${u.released(R.date, R.pre)}</span>
-      <span class="rm-vm">${u.updated(R.updated)}</span>
+      ${R.updated ? `<span class="rm-vm">${u.updated(R.updated)}</span>` : ''}
       <a class="btn-t" href="${GH}/releases/tag/${encodeURIComponent(R.v)}" target="_blank" rel="noopener">${u.notes}${arrow}</a>
      </aside>
     </div>
@@ -94,9 +95,9 @@ function build() {
    </section>
 
    <section class="rm-main">
-    ${past ? `<p class="rm-hist" role="note">${ic('clock')}<span>${u.histNote(R.v, R.updated)}</span><a href="${latestHref()}" data-v="${esc(D.releases[0].v)}">${u.toLatest(D.releases[0].v)}${arrow}</a></p>` : ''}
+    ${past ? `<p class="rm-hist" role="note">${ic('clock')}<span>${u.histNote(R.v, R.updated || R.date)}</span><a href="${latestHref()}" data-v="${esc(D.releases[0].v)}">${u.toLatest(D.releases[0].v)}${arrow}</a></p>` : ''}
     <div class="rm-board">
-     ${ORDER.map(s => `<section class="rm-col" data-s="${s}" id="release-${s}">
+     ${columns.map(s => `<section class="rm-col" data-s="${s}" id="release-${s}">
        <header class="rm-ch">${GLYPH[s]}<h2>${u.status[s][0]}</h2><b class="rm-n">0</b><small>${subtitle(s)}</small></header>
        <div class="rm-list">${R[s].map(id => cardHTML(id, s)).join('')}</div>
       </section>`).join('')}

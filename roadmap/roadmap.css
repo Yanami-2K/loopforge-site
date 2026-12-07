@@ -230,6 +230,12 @@ body.still .rm-card{animation:none!important}
 .rm-ch small { color: #69717d; }
 .rm-n { background: none; padding: 0; color: #53627e; }
 .rm-list { gap: 0; }
+.rm-col:only-child { grid-column: 1 / -1; }
+.rm-col:only-child .rm-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  column-gap: clamp(18px, 2.4vw, 38px);
+}
 .rm-col[data-s=planned] { --lane-accent: var(--st-planned); }
 .rm-col[data-s=progress] { --lane-accent: var(--st-progress); }
 .rm-col[data-s=done] { --lane-accent: var(--st-done); }

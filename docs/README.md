@@ -17,7 +17,7 @@
 - **10 分钟上手实操**
   - [安装与启动](01-getting-started/00-install.md) — 用 Git、Docker 和三行命令把开源版装到自己的电脑或云服务器上，并分清平台安装和 Local 工作流安装。
   - [账号注册与首次登录](01-getting-started/04-account-and-login.md) — 无论你是访问同事搭建好的团队网址，还是自己用 Docker 启动服务，只需 1 分钟即可完成登录并进入默认体验项目。
-  - [第一步：3 分钟免配置体验](01-getting-started/05-try-without-key.md) — 不用申请模型 API Key，也不用绑定 GitHub 仓库。点击首页的「一键体验」，亲手走完一次「脚本执行 → 人工审批 → 产物交付」的真实流程。
+  - [第一步：3 分钟免配置体验](01-getting-started/05-try-without-key.md) — 在体验项目的「流程模板」中运行「平台验收 · 脚本与审批」，无需模型 API Key 或 GitHub 仓库。
   - [第二步：配置模型 API Key](01-getting-started/06-configure-api-key.md) — 当你希望和 Main Bot 自由聊天、让 AI 撰写文档或编写代码时，需要在「个人配置」中填入对应执行器的 API Key。
   - [第三步：发起第一个任务](01-getting-started/07-first-conversation.md) — 配好模型 API Key 后，回到 AI 工作台。用日常语言向 Main Bot 交代一件事，体验「对话生成文档」与「确认卡片创建需求」。
 

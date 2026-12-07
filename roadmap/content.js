@@ -3,7 +3,7 @@ const GH = 'https://github.com/Tencent/LoopForge';
 const pr = n => ({ label: 'PR #' + n, url: GH + '/pull/' + n });
 const is = n => ({ label: '#' + n, url: GH + '/issues/' + n });
 const dis = n => ({ label: 'Discussion #' + n, url: GH + '/discussions/' + n });
-const doc = (label, path) => ({ label, url: GH + '/blob/v0.4.0/' + path });
+const doc = (label, path, version = 'v0.4.0') => ({ label, url: `${GH}/blob/${version}/${path}` });
 
 const ui = {
   zh: {
@@ -13,8 +13,8 @@ const ui = {
     kick: '公开路线图',
     h: 'LoopForge 正在做什么，<br>下一步去哪里。', em: '下一步去哪里',
     sub: '我们希望 AI 不只帮一个人写代码，而是成为整个研发团队的交付方式：产品、开发和测试围绕同一条需求协作，每一步谁负责、怎么执行、凭什么验收都清清楚楚，每一次交付都让流程、角色和知识变得更好。',
-    version: '当前版本', past: '历史版本', hist: '历史数据', pick: '切换版本', latest: '最新', pre: '预发布',
-    histNote: (v, d) => `这是 ${v} 发布时的历史数据，状态截至 ${d}，不代表当前进展。`, toLatest: v => '查看最新版本 ' + v,
+    version: '最近收录版本', past: '历史版本', hist: '历史数据', pick: '切换版本', latest: '最近收录', pre: '预发布',
+    histNote: (v, d) => `这是 ${v} 发布时的历史数据，状态截至 ${d}。`, toLatest: v => '查看最近收录的 ' + v,
     released: (d, pre) => d + (pre ? ' 预发布' : ' 发布'), updated: d => '状态更新于 ' + d, notes: '发布记录',
     status: {
       planned: ['计划中', '评估中，尚未排期'],
@@ -32,8 +32,8 @@ const ui = {
     kick: 'Public roadmap',
     h: 'What LoopForge is building,<br>and where it goes next.', em: 'where it goes next',
     sub: 'We want AI to be how a whole engineering team delivers, not just how one person writes code: product, engineering and QA work on the same requirement, it is always clear who owns each step, how it runs and what proves it is done, and every delivery leaves the process, roles and knowledge better than before.',
-    version: 'Current release', past: 'Past release', hist: 'Historical', pick: 'Switch release', latest: 'Latest', pre: 'Pre-release',
-    histNote: (v, d) => `Historical data: the board as of ${v}, with status as of ${d}. It does not reflect current progress.`, toLatest: v => 'See the latest, ' + v,
+    version: 'Latest covered release', past: 'Past release', hist: 'Historical', pick: 'Switch release', latest: 'Latest covered', pre: 'Pre-release',
+    histNote: (v, d) => `The roadmap at ${v}, with status as of ${d}.`, toLatest: v => 'See the latest covered release, ' + v,
     released: (d, pre) => (pre ? 'pre-release ' : 'released ') + d, updated: d => 'status as of ' + d, notes: 'Release notes',
     status: {
       planned: ['Planned', 'Under evaluation, not yet scheduled'],
@@ -103,6 +103,52 @@ const items = {
   creds: { a: 'platform', refs: [pr(1015), pr(1043), pr(1033)],
     zh: { title: '统一凭据管理', desc: '按主机配置 Git 凭据，SOP 节点和 MCP 服务器按需申请平台凭据。' },
     en: { title: 'Unified credentials', desc: 'Per-host Git credentials, with SOP nodes and MCP servers requesting platform credentials on demand.' } },
+  /* ---------- shipped in the stable releases after v0.4.1-rc.1 ---------- */
+  english45: { a: 'platform', refs: [pr(1874), pr(1877)],
+    zh: { title: '英文界面补齐', desc: '补齐工作台、运行详情和设置中的英文操作与状态文案，保留用户自定义的名称。' },
+    en: { title: 'English interface fixes', desc: 'Translate more actions and statuses across the workbench, run details and settings while preserving user-defined names.' } },
+  childLoop45: { a: 'delivery', refs: [pr(1877)],
+    zh: { title: '子 LOOP 状态刷新', desc: '子 LOOP 重试、失败或恢复时，父运行详情会更新其状态和过程。' },
+    en: { title: 'Child LOOP status refresh', desc: 'Parent run details refresh the child LOOP’s status and activity when it retries, fails or recovers.' } },
+  conditional44: { a: 'delivery', refs: [pr(398), doc('Docs', 'docs/sop-conditional-routing.md', 'v0.4.4')],
+    zh: { title: 'LOOP 条件分支与汇合', desc: 'Agent 或脚本的输出可以决定走哪些下游分支。汇合节点可以配置在至少一条分支成功且其余分支没有失败时继续。' },
+    en: { title: 'Conditional routing and branch joins', desc: 'Agent or script output selects the downstream branches. A join can continue when at least one branch succeeds and none fail.' } },
+  knowledge44: { a: 'assets', refs: [doc('Docs', 'docs/KNOWLEDGE_USER_GUIDE.md', 'v0.4.4')],
+    zh: { title: '个人知识库连接器', desc: '对话和 LOOP 节点可检索已配置的知识来源，并查看文档引用与调用历史。' },
+    en: { title: 'Personal knowledge connectors', desc: 'Chats and LOOP nodes can retrieve configured knowledge sources and show citations and usage history.' } },
+  english44: { a: 'platform',
+    zh: { title: '英文对话工作台', desc: '英文界面覆盖对话、需求澄清与分派、LOOP 设计与运行、审批和定时任务。长对话支持按轮定位。' },
+    en: { title: 'English workbench', desc: 'The English interface covers chat, requirements, LOOP editing and runs, approvals, and scheduled jobs. A turn outline helps navigate long chats.' } },
+  schedule44: { a: 'delivery',
+    zh: { title: '定时任务与共享校验', desc: '新任务在配置后的首个 Cron 时间点运行，发布共享任务时校验所需资产和权限。' },
+    en: { title: 'Scheduled runs and sharing checks', desc: 'New jobs start at their first configured cron occurrence. Publishing a shared job checks required assets and permissions.' } },
+  sandboxes43: { a: 'platform', refs: [pr(1258), doc('Sandbox migration', 'docs/deployment.md#migrating-existing-sandboxes-to-inline-assets', 'v0.4.3')],
+    zh: { title: '沙箱配置调整', desc: 'Docker 沙箱直接配置 Dockerfile 和构建文件。原生沙箱使用执行机器的工具链，旧 local 沙箱由迁移转换。' },
+    en: { title: 'Sandbox configuration changes', desc: 'Docker profiles contain their own Dockerfile and build files. Native profiles use the execution machine’s toolchain. The migration converts legacy local profiles.' } },
+  workspace43: { a: 'delivery', refs: [doc('Docs', 'docs/conversation-workspaces.md', 'v0.4.3')],
+    zh: { title: '从对话派发 LOOP 时复用工作区', desc: '从项目对话启动 LOOP 时，可以沿用当前工作区里的代码检出、提交和未提交改动。' },
+    en: { title: 'Reuse chat workspaces in LOOPs', desc: 'A LOOP started from a project chat can reuse its checked-out repositories, commits and uncommitted edits.' } },
+  rsi43: { a: 'assets', refs: [pr(1314)],
+    zh: { title: '资产进化工作台', desc: '团队可以评审资产改动建议，用真实运行做回放和灰度验证，再发布或回退资产版本。' },
+    en: { title: 'Asset evolution workbench', desc: 'Teams can review proposed asset changes, replay real runs, try a canary and publish or roll back a version.' } },
+  bots43: { a: 'access', refs: [doc('Docs', 'docs/im-channels.md', 'v0.4.3')],
+    zh: { title: '飞书、钉钉和企业微信协作', desc: '在配置好的 Bot 对话中澄清需求和发起 LOOP，并接收运行结果及待处理节点的通知。' },
+    en: { title: 'Feishu, DingTalk and WeCom collaboration', desc: 'Clarify requirements and start LOOPs from configured bot chats, with notifications for results and steps that need attention.' } },
+  recover42: { a: 'delivery', refs: [pr(1261)],
+    zh: { title: '恢复因技能文件受阻的对话', desc: '准备技能时会清理托管目录中不受支持的符号链接，并在会话过程中记录清理结果。' },
+    en: { title: 'Recover chats blocked by skill files', desc: 'Skill preparation removes unsupported symlinks in managed directories and records the cleanup in turn activity.' } },
+  assisted42: { a: 'delivery', refs: [pr(1216)],
+    zh: { title: '「帮我批准」模式的 AI 审核', desc: '在辅助审批模式下由 AI 审核决定是否放行；审核不可用时操作保持阻止。' },
+    en: { title: 'AI review in Assisted mode', desc: 'AI review makes the final approval decision in Assisted mode. The action stays blocked when review is unavailable.' } },
+  designer41: { a: 'delivery', refs: [pr(991)],
+    zh: { title: 'LOOP 设计器内的 AI 编排', desc: '设计器内置独立对话，可生成或更新流程草稿，确认后应用到画布。' },
+    en: { title: 'AI orchestration in the LOOP designer', desc: 'A dedicated designer chat generates or edits drafts you can confirm and apply to the canvas.' } },
+  recovery41: { a: 'delivery', refs: [pr(1017)],
+    zh: { title: '对话容器停止后可恢复', desc: '对话的 Docker 工作区停止后，可从原有工作区恢复并继续对话。' },
+    en: { title: 'Recover chats after a container stops', desc: 'Resume the conversation by recovering its existing Docker workspace.' } },
+  schedule41: { a: 'delivery', refs: [pr(478), pr(1080)],
+    zh: { title: 'AI 定时任务引用项目资产', desc: '定时任务可以引用项目资产，并等待派发的 LOOP 给出执行结果。' },
+    en: { title: 'Scheduled tasks use project assets', desc: 'AI scheduled tasks can reference project assets and wait for the LOOP they start to finish.' } },
   /* ---------- shipped in v0.4.1-rc.1 (v0.4.0...v0.4.1-rc.1) ---------- */
   creds41: { a: 'platform', refs: [pr(1015), pr(1043), pr(1033), pr(1072), pr(1032)],
     zh: { title: '统一凭据管理', desc: '按主机配置 HTTPS Git 凭据，MCP 服务器、市场条目和 SOP 节点按需使用平台凭据。' },
@@ -140,8 +186,18 @@ const items = {
     en: { title: 'SSH repositories', desc: 'Use SSH repositories with a separate user key per host.' } },
 };
 
-/* Board snapshot as of each release, newest first; the first one is shown by default. */
+/* Newest first. Only list planned and in-progress work where a snapshot exists. */
 const releases = [
+  { v: 'v0.4.5', date: '2026-12-07', planned: [], progress: [],
+    done: ['english45', 'childLoop45'] },
+  { v: 'v0.4.4', date: '2026-12-05', planned: [], progress: [],
+    done: ['conditional44', 'knowledge44', 'english44', 'schedule44'] },
+  { v: 'v0.4.3', date: '2026-11-26', planned: [], progress: [],
+    done: ['sandboxes43', 'workspace43', 'rsi43', 'bots43'] },
+  { v: 'v0.4.2', date: '2026-11-23', planned: [], progress: [],
+    done: ['recover42', 'assisted42'] },
+  { v: 'v0.4.1', date: '2026-11-23', planned: [], progress: [],
+    done: ['creds41', 'sshTrust', 'workspaces41', 'cliLogin41', 'designer41', 'recovery41', 'schedule41', 'schedTokens'] },
   { v: 'v0.4.1-rc.1', date: '2026-11-20', updated: '2026-11-20', pre: true,
     planned: ['lifecycle', 'squads', 'sopPlus', 'assets', 'im', 'pool'],
     progress: ['rsi', 'approvals', 'cnb', 'gitlab'],

@@ -25,22 +25,14 @@
 
 ---
 
-## 环境资产（Dockerfile / 环境安装脚本 / 沙箱管理）
+## 沙箱管理
 
-在左侧设置菜单中点开 **「环境资产」**，下面包含三个子页面。它们用来决定 AI 干活时的「房间装修标准」：
+从 v0.4.3 起，在 **「设置 → 运行环境 → 沙箱管理」** 中配置两类沙箱。
 
-1. **Dockerfile**
-   * 定义构建容器镜像的底层配方（例如需要预装特定版本的 Go、Node.js、Python 或系统依赖库）。
-2. **环境安装脚本**
-   * 定义进入隔离环境后自动执行的初始化脚本（例如预装某个全局 CLI 工具或配置镜像源）。
-3. **沙箱管理（Sandboxes）**
-   * 将隔离方式与运行环境组合成一个可选的 **沙箱配置（Sandbox Profile）**，支持三种隔离方式：
-     * **`docker（OCI 容器）`**：默认推荐，结合 Dockerfile 在独立容器内隔离运行。
-     * **`native（系统轻量隔离）`**：按执行机器的操作系统自动适配（macOS 自动使用 `seatbelt`，Linux 自动使用 `bwrap`），并可将所选环境安装脚本（`install.sh`）的工具装入隔离目录，无需为不同系统维护两套沙箱配置。
-     * **`local（本机直接执行）`**：直接在受控的本机工作目录中执行。
-   * 在 SOP 流程设置或对话工作区的「高级设置 → 显示运行环境选择」中，可以直接选用这里定义好的沙箱。
+- **Docker** 在容器内隔离运行。Dockerfile 和构建上下文文件直接保存在沙箱配置里。Compose 部署默认使用 `generic-docker`。
+- **原生（native）** 使用执行机器上已安装的工具链。macOS 使用 `seatbelt`，Linux 使用 `bwrap`。把 `JAVA_HOME` 等设置写入沙箱环境变量。
 
-> **给新手的定心丸**：以上三个「环境资产」页面是给负责搭建底层环境的研发同学准备的。平台自带的默认 `generic-docker` 沙箱已经能跑通绝大多数常见任务，**平时完全不用改它们**。
+由旧版升级时，Compose 的 `./start.sh pull` 会在检测到旧资产表且目标镜像支持时迁移配置，并把旧 `local` 沙箱转换为原生沙箱。使用外部 MySQL 时，请按 [沙箱迁移说明](https://github.com/Tencent/LoopForge/blob/main/docs/deployment.md#migrating-existing-sandboxes-to-inline-assets)执行相应的 SQL。
 
 ---
 

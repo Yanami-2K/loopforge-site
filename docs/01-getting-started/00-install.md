@@ -11,7 +11,7 @@
 | **Python 3** | 运行安装脚本 |
 | **Docker（含 Compose）** | 启动平台、数据库和云端沙箱 |
 
-没装 Docker 时，直接运行下面的 `./start.sh`，脚本会询问并帮你安装。设置 `LOOPFORGE_YES=1` 可以跳过询问。全新 Ubuntu 可以先装好前三项：
+没装 Docker 时，运行发布页安装命令中的 `./start.sh`，脚本会询问并帮你安装。设置 `LOOPFORGE_YES=1` 可以跳过询问。全新 Ubuntu 可以先装好前三项：
 
 ```bash
 sudo apt-get update && sudo apt-get install -y git curl python3
@@ -19,13 +19,9 @@ sudo apt-get update && sudo apt-get install -y git curl python3
 
 普通用户就能安装。当前用户不能直接访问 Docker 时，脚本会改用 `sudo`，不必把账号加进 docker 组，也不必重新登录。
 
-## 三行命令启动平台
+## 安装最新稳定版
 
-```bash
-git clone https://github.com/Tencent/LoopForge.git
-cd LoopForge
-./start.sh
-```
+打开 [GitHub 最新稳定版](https://github.com/Tencent/LoopForge/releases/latest)，复制 **Install** 下的三行命令。第一行会检出发布标签，让源码、Compose 镜像和数据库脚本使用同一个版本。
 
 `./start.sh` 和 `bash scripts/install.sh` 是同一条安装路径。它会检查依赖、生成带独立密钥的 `.env`（已有文件会保留，重复执行是安全的），然后拉取 `compose.yaml` 里钉死的发布镜像并在后台启动。这一步**不会在本机构建镜像**。
 
@@ -49,11 +45,15 @@ cd LoopForge
 | 停止服务（数据还在） | `./start.sh stop` |
 | 再次启动 | `./start.sh` |
 | 重启平台容器 | `./start.sh restart` |
-| 拉取新镜像并更新有变化的容器 | `./start.sh pull` |
+| 拉取当前检出版本的镜像并更新有变化的容器 | `./start.sh pull` |
 | 改用当前源码构建 | `./start.sh dev` |
 | 从源码构建切回发布镜像 | `./start.sh release` |
 
 `./start.sh down` 会删掉容器，数据卷仍然保留。
+
+## 升级已部署的平台
+
+先备份数据库和 `.env`，按 [变更日志](https://github.com/Tencent/LoopForge/blob/main/CHANGELOG.md) 从当前版本读到目标版本，并查看 [部署指南中的迁移说明](https://github.com/Tencent/LoopForge/blob/main/docs/deployment.md#which-migrations-an-upgrade-needs)，确认迁移步骤和执行时机。使用 Compose 时，先更新到目标发布标签，再按对应版本的说明执行 `./start.sh pull`。如果 `.env` 设置了镜像覆盖项，也要把它们更新为目标版本。
 
 ## 端口被占用，或只想本机访问
 

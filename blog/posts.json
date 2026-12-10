@@ -1,5 +1,17 @@
 [
   {
+    "slug": "dnspod-ai-delivery-practice",
+    "title": "从“人盯 AI”到“流程管 AI”：LoopForge 在 DNSPod 的落地实践",
+    "title_en": "From supervising AI to managing AI workflows: LoopForge in practice at DNSPod",
+    "summary": "DNSPod 主站研发团队用三个月把方案设计、开发、独立评审、测试和交付编排成标准化流程，完成 47 次自动化交付，成功率 97.9%。",
+    "summary_en": "How the DNSPod web engineering team standardized design, implementation, independent review, testing and delivery—and completed 47 automated deliveries with a 97.9% success rate.",
+    "date": "2026-12-10",
+    "author": "DNSPod 主站研发团队",
+    "tag": "community",
+    "minutes": 17,
+    "cover": "dnspod-ai-delivery-practice/img/cover-2.35.png"
+  },
+  {
     "slug": "multi-repo-end-to-end-delivery",
     "title": "LoopForge 多仓实战：搭建一条可复用的端到端交付流程",
     "title_en": "LoopForge multi-repository practice: build a reusable end-to-end delivery workflow",

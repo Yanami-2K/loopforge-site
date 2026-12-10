@@ -1,0 +1,322 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从“人盯 AI”到“流程管 AI”：LoopForge 在 DNSPod 的落地实践 · LoopForge 博客</title>
+<meta name="description" content="DNSPod 主站研发团队用三个月把方案设计、开发、独立评审、测试和交付编排成标准化流程，完成 47 次自动化交付，成功率 97.9%。">
+<meta property="og:title" content="从“人盯 AI”到“流程管 AI”：LoopForge 在 DNSPod 的落地实践"><meta property="og:description" content="DNSPod 主站研发团队用三个月把方案设计、开发、独立评审、测试和交付编排成标准化流程，完成 47 次自动化交付，成功率 97.9%。">
+<meta property="og:type" content="article"><meta property="og:url" content="https://loopforge.cn/blog/dnspod-ai-delivery-practice/">
+<meta property="og:image" content="https://loopforge.cn/blog/dnspod-ai-delivery-practice/img/cover-2.35.png"><meta property="article:published_time" content="2026-12-10">
+<link rel="canonical" href="https://loopforge.cn/blog/dnspod-ai-delivery-practice/">
+<meta name="referrer" content="no-referrer"><link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="LoopForge 博客" href="https://loopforge.cn/blog/feed.xml">
+<link rel="preload" href="../../site/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site/site.css?v=39">
+<link rel="stylesheet" href="../blog.css?v=6">
+<link rel="stylesheet" href="original.css?v=1">
+<link rel="stylesheet" href="../journal.css?v=13">
+<link rel="stylesheet" href="../../site/chrome.css?v=8">
+<link rel="stylesheet" href="../reader.css?v=5">
+<link rel="stylesheet" href="../../site/brand/layout.css"><script src="../../site/brand/interact.js"></script></head><body class="bp-page reader-edition" data-root="../../" data-slug="dnspod-ai-delivery-practice">
+<a class="skip-link" href="#main">跳到内容 / Skip to content</a>
+<div id="nav"></div>
+<main class="bp" id="main">
+ <header class="bp-head">
+  <div class="reader-imprint">
+  <a class="bp-back rv" data-d="0" data-href="blog/" href="../"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><em lang="en">Journal<span>.</span></em><span class="imprint-link" data-t="back">返回博客</span></a>
+  </div>
+  <div class="bc-meta rv" data-d="60"><span class="bc-tag" data-tag="community" data-tag-label="community">社区案例</span><time datetime="2026-12-10">2026 年 12 月 10 日</time><span class="bc-dot"></span><span data-min="17">17 分钟阅读</span></div>
+  <h1 class="rv" data-d="120">从“人盯 AI”到“流程管 AI”：LoopForge 在 DNSPod 的落地实践</h1>
+  <p class="bp-sum rv" data-d="200">DNSPod 主站研发团队用三个月把方案设计、开发、独立评审、测试和交付编排成标准化流程，完成 47 次自动化交付，成功率 97.9%。</p>
+  <div class="bp-by rv" data-d="260" data-author="DNSPod 主站研发团队" data-author-en="DNSPod Web Engineering Team"><span class="bl-av"><svg viewBox="12 12 88 88" fill="none" aria-hidden="true"><defs><linearGradient id="bpav" x1="19" y1="20" x2="93" y2="93" gradientUnits="userSpaceOnUse"><stop stop-color="#008DCC"/><stop offset=".48" stop-color="#526CE8"/><stop offset="1" stop-color="#8A4ED9"/></linearGradient></defs><path d="M53 72C53 59 63 52.5 73 52.5S93 59 93 72 83 91.5 73 91.5 53 85 53 72V40C53 27 44.5 20.5 36 20.5S19 27 19 40" stroke="url(#bpav)" stroke-width="7.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>DNSPod 主站研发团队<span class="bp-zh" hidden data-t="zhOnly"></span></div>
+ </header>
+ <figure class="bp-cover rv" data-d="320"><span class="bc-cv"><img src="img/cover-2.35.svg" alt="从人盯 AI 到流程管 AI：LoopForge 在 DNSPod 的落地实践"></span></figure>
+ <div class="bp-grid">
+  <article class="bp-body">
+<div class="article-dnspod-practice">
+<div class="article-lead">
+<p>让 AI 帮忙写代码，已经是很多研发团队的日常。但用得越多，新的问题也越明显：AI 能写代码，可谁来盯着它，把一件事从需求一路做到交付？</p>
+<p>我们是腾讯云 DNSPod 主站研发团队。过去三个月，我们基于腾讯开源的云端协作研发平台 LoopForge，把方案设计、代码开发、独立评审、测试和交付整理成一套标准化流程：多个 AI 角色在云端按流程协作，人只在关键节点做决定。</p>
+<p>到目前为止，这套流程完成了 47 次自动化交付，成功率 97.9%。日志巡检发现的问题，也可以自动建单、自动修复，再自动提交合并请求。</p>
+<p>这篇文章会从业务背景、选型思路、流程搭建、典型场景、落地数据和踩坑经验六个方面，完整分享 LoopForge 在 DNSPod 团队的使用实践，希望能给同样在探索 AI 研发提效的团队一些参考。</p>
+</div>
+<section id="background" class="article-section">
+<h2>一、业务背景：比更强的 AI 更重要的，是一套稳定的流程</h2>
+<p>DNSPod 是腾讯云旗下的域名解析服务品牌。我们团队负责 DNSPod 主站的研发工作，技术栈以 PHP 和 Laravel 为主。除第三方依赖外，项目包含 1400 多个 PHP 文件，同时支撑国内站和国际站。多个需求并行推进是常态，每月新增需求经常达到上百条。</p>
+<p>日常工作主要被两类任务占据：</p>
+<ul class="points">
+<li><strong>不断插入的并行需求</strong>：产品需求、运营配置和故障修复经常同时出现。开发人员需要频繁切换任务，重新熟悉上下文，时间和精力消耗很大。</li>
+<li><strong>数量庞大的重复性工作</strong>：小需求、问题修复、日志巡检、补充测试和完善文档，单独看都不复杂，但累积起来会占用大量工时。仅接口异常类巡检任务，就曾积压到 68 条。</li>
+</ul>
+<p>我们很早就开始使用 Claude Code、CodeBuddy 等 Coding Agent。它们在编写代码、分析问题等单个任务上表现不错，但在实际使用一段时间后，我们发现了几个明显的限制：</p>
+<ol class="cards">
+<li><strong>任务依赖本地电脑持续在线。</strong> 一个需要运行半小时的重构或测试任务，电脑不能关机，也不能断网。合上笔记本，任务就可能中断。</li>
+<li><strong>同时运行多个任务会受到设备性能限制。</strong> 当多个需求并行开发时，容易出现端口冲突、容器占满内存等问题，普通办公电脑很难长期承载。</li>
+<li><strong>人的注意力成为新的瓶颈。</strong> AI 可以同时处理多个任务，但一个人很难持续跟进多个对话、检查每一步结果。任务一多，团队效率仍然受限于人的精力。</li>
+<li><strong>执行过程不够稳定。</strong> 面对相似的问题，AI 有时会主动补充测试，有时却会跳过。最终质量不仅取决于 AI 的能力，还取决于当次执行是否足够完整。</li>
+</ol>
+<figure><img src="img/fig1.png" alt="图 1｜接入前的交付模式：多来源需求汇入人工排期，注意力与在线时长成为吞吐上限"><figcaption>图 1｜接入前的交付模式：多来源需求汇入人工排期，注意力与在线时长成为吞吐上限</figcaption></figure>
+<p>我们逐渐意识到，问题并不只是 AI 能力够不够强，而是缺少一套稳定、可重复的流程来管理它。</p>
+<p class="takeaway">因此，我们希望建立一种新的研发方式：<strong>固定的步骤由流程保证，灵活的工作交给 AI 完成，关键结果由人来确认。</strong> 这也成为我们引入 LoopForge 的起点。</p>
+</section>
+<section id="selection" class="article-section">
+<h2>二、为什么选择 LoopForge</h2>
+<p>确定要用流程管理 AI 之后，我们对比了三种方案：</p>
+<ul class="points">
+<li class="muted"><strong>继续使用本地 Coding Agent</strong>：上手简单、单个任务效率高，但依赖个人电脑，也需要开发人员持续跟进。</li>
+<li class="muted"><strong>使用传统 CI 脚本</strong>：运行稳定，适合执行构建、测试和发布等固定任务，但难以处理需要理解需求、分析代码和动态决策的工作。</li>
+<li class="hl"><strong>引入 LoopForge</strong>：把 AI 的灵活处理能力与标准化流程结合起来，让多个 AI 角色在云端按照固定步骤协作，任务不依赖个人电脑，可以 7×24 小时运行。</li>
+</ul>
+<figure><img src="img/fig2.png" alt="图 2｜选型对比：本地 Coding Agent / CI 脚本 / LoopForge 三条路线的关键差异"><figcaption>图 2｜选型对比：本地 Coding Agent / CI 脚本 / LoopForge 三条路线的关键差异</figcaption></figure>
+<p>最终，我们选择 LoopForge，主要基于以下三个原因。</p>
+<h3>1. 用 SOP 固定交付过程</h3>
+<p>SOP 是“标准作业流程”的简称。在 LoopForge 中，一条 SOP 就是一张由多个节点组成的流程图，每个节点完成一项具体任务。我们把一次需求交付拆分为：</p>
+<blockquote class="chain">方案设计<span class="arrow">→</span>代码实现<span class="arrow">→</span>独立评审<span class="arrow">→</span>测试验证<span class="arrow">→</span>人工确认</blockquote>
+<p>每个需求都按照相同的步骤执行。AI 可以根据具体问题灵活处理，但不能随意跳过评审、测试等关键环节。</p>
+<h3>2. 不同角色各自负责一件事</h3>
+<p>代码实现、代码评审和测试验证由不同的 AI 角色负责，每个角色都有独立的任务说明、规则和工具。就像传统研发中的交叉评审一样，不让同一个 AI 既写代码又检查自己的代码，才更容易发现实现者忽略的问题。</p>
+<h3>3. 过程可追溯，人只在关键节点做决定</h3>
+<p>每个流程节点的状态、工具调用记录和生成结果都会被保留下来，任务可以暂停、重试，也可以从指定节点重新执行。</p>
+<p>因此，开发人员不需要一直盯着 AI 的执行过程，工作重心从“全程监督”变成了“关键节点确认”。</p>
+<p class="takeaway">简单来说，LoopForge 吸引我们的地方，不是它能完全代替开发人员，而是它能够把 AI 的工作过程变得更稳定、更透明，也更容易管理。</p>
+</section>
+<section id="setup" class="article-section">
+<h2>三、从 0 到 1：让第一条流程跑起来</h2>
+<p>确定使用 LoopForge 后，下一步不是立刻把所有需求都交给 AI，而是先打通基本环境，再选择一个合适的场景进行小范围试点。</p>
+<h3>3.1 打通环境和现有研发工具</h3>
+<p>我们使用的是公司内部部署的 LoopForge。接入过程主要包括三项工作：</p>
+<ol class="steps">
+<li><strong>配置 AI 模型和代码仓库权限。</strong>让流程中的 AI 角色能够调用模型、读取代码，并在获得授权的节点提交修改。</li>
+<li><strong>连接项目代码仓库。</strong>我们把项目与 5 个代码仓库关联起来。国内站和国际站的需求，会根据工单内容自动分配到对应仓库。</li>
+<li><strong>连接需求管理系统。</strong>LoopForge 与 TAPD 项目管理平台进行了双向同步。需求进入平台后，系统会根据工单状态决定何时分类、何时开始开发，以及何时同步处理结果。</li>
+</ol>
+<p>完成这些配置后，需求、代码仓库和交付流程就被连接起来了。开发人员不需要在多个系统之间手动复制信息，需求状态也可以直接推动流程向前运行。</p>
+<h3>3.2 如何选择第一个试点场景</h3>
+<p>第一条流程能否顺利跑通，很大程度上取决于试点场景的选择。我们采用了三个标准：</p>
+<ul class="criteria">
+<li><strong>风险较低</strong>首次尝试难免遇到问题，因此不选择核心业务链路或影响范围较大的改造。</li>
+<li><strong>出现频率较高</strong>任务数量足够多，才能持续积累运行数据，并不断改进流程。</li>
+<li><strong>验收标准清楚</strong>AI 更适合处理能够明确判断“是否完成”的任务。需求越模糊，执行结果越难控制。</li>
+</ul>
+<p>按照这三个标准，我们选择“PHP 后端小型需求开发”作为第一个试点。这类需求数量多、改动范围相对可控，也容易通过代码评审和自动化测试判断结果是否合格。</p>
+<h3>3.3 把一次交付拆成可以检查的步骤</h3>
+<p>我们的主要流程名为“DNSPod·PHP 后端·需求开发”，完整流程包括 11 个节点：</p>
+<div class="flow numbered"><span>准备环境</span><i>→</i><span>Zevc-Grep 索引建立</span><i>→</i><span>方案设计</span><i>→</i><span>开发实现</span><i>→</i><span>独立审查</span><i>→</i><span>编写单测</span><i>→</i><span>全量 PHPUnit</span><i>→</i><span>Git 提交与 MR</span><i>→</i><span>个人测试环境部署</span><i>→</i><span>主干测试环境部署及验证</span><i>→</i><span>收尾通知</span></div>
+<p>这套流程并不是一次设计完成的。截至本文统计时，它已经迭代到<span class="num">第 36 版</span>，累计调整了<span class="num"> 96 次</span>。</p>
+<p>每个节点应该如何划分、不同角色可以执行哪些操作、测试失败后应该退回哪个环节，都是在一次次实际运行中逐步确定的。回顾整个迭代过程，其中有四项设计对流程稳定性的影响最大。</p>
+<h4>先验证方案，有问题尽早停止</h4>
+<p>正式开发前，AI 会先分析需求并设计实现方案。方案设计节点只负责梳理需求和确定实现路径，不进行代码修改。</p>
+<p>如果需求描述不清楚、实现方向不可行，或者缺少必要信息，可以在正式开发前尽早发现，避免错误方案继续进入实现和测试环节。</p>
+<h4>明确角色边界，让质量检查真正生效</h4>
+<p>我们把不同节点可以执行的操作写进了规则：</p>
+<ul class="rules">
+<li>除“提交代码并创建合并请求”节点外，其他 AI 角色不能执行 Git 写入操作。</li>
+<li>独立审查角色只负责发现问题，不能直接修改代码。</li>
+<li>完整 PHPUnit 测试由固定脚本执行，并按照测试文件并行运行。</li>
+<li>独立审查、单元测试和完整测试只要发现问题，都可以把任务退回“开发实现”节点重新处理。</li>
+</ul>
+<p>这样做的目的，是让开发、审查和测试各自承担明确的责任。质量检查不是走过场，而是真正能够阻止有问题的代码继续向后流转。</p>
+<h4>给 AI 提供合适的工具</h4>
+<p>仅靠提示词，很难让 AI 稳定完成复杂的代码任务。因此，每次流程运行时，系统都会为代码仓库建立 Zevc-Grep 语义检索索引。</p>
+<p>它可以根据代码含义查找相关文件和调用关系，帮助 AI 更快定位需要修改的位置，而不只是依赖关键词搜索。</p>
+<p>在编写单元测试时，我们还复用了团队沉淀的 <code>unit-test-gen</code> 工具模板，把常用的测试规范和生成方法直接提供给 AI。</p>
+<h4>把每次失败变成流程的改进依据</h4>
+<p>流程运行中出现的返工、遗漏和异常不会只作为单次问题处理。我们会分析问题出现在哪个节点，并把新的限制或检查方法补充到 SOP 中。</p>
+<p>因此，从第 1 版到第 36 版的迭代过程，本质上是在不断把失败经验沉淀为流程规则。流程最后还会自动向企业微信群发送完成通知，开发人员只需在关键节点查看报告并作出决定。</p>
+<h3>3.4 从人工发起，升级为系统自动接单</h3>
+<div class="theme-green">
+<p>最初，每条需求都需要开发人员手动选择流程并点击启动。这样虽然已经减少了执行过程中的人工操作，但需求入口仍然依赖人。</p>
+<p>流程稳定后，我们增加了三个定时任务，让系统能够自动发现、分类和处理任务。</p>
+<h4>自动派发待开发需求</h4>
+<p>系统每小时检查一次 TAPD 中处于“待开发”状态的需求。发现符合条件的工单后，会自动将其派发到对应的 SOP，不再需要开发人员手动启动。</p>
+<h4>自动判断仓库和流程</h4>
+<p>对于尚未分类的积压需求，系统会根据工单内容判断：</p>
+<ul class="tags">
+<li>应该使用哪一条 SOP</li>
+<li>应该修改哪个代码仓库</li>
+<li>属于国内站还是国际站</li>
+</ul>
+<p>完成分类后，工单会自动进入待开发队列，等待下一次定时派发。</p>
+<h4>自动发现并处理代码问题</h4>
+<p>我们还增加了定时代码扫描。系统会定期检查 PHP 代码中的潜在缺陷，并进一步判断问题是否真实存在。</p>
+<p>确认问题后，系统会自动创建 TAPD 工单，再把它送入相同的分类和交付流程。整个过程可以概括为：</p>
+<div class="flow"><span>定时扫描发现问题</span><i>→</i><span>自动创建工单</span><i>→</i><span>自动选择仓库和 SOP</span><i>→</i><span>自动开发与测试</span><i>→</i><span>创建合并请求</span><i>→</i><span>发送完成通知</span></div>
+<p>这样一来，从发现问题到完成修复，不再需要有人先整理问题、创建任务，再手动安排开发。</p>
+<p>这套模式跑通后，同部门的 PrivateDNS、Domain、SSL 证书、IGTM、备案和 GSLB 等项目，也陆续采用了“自动开发 + 定时代码扫描”的组合。</p>
+<p>对我们来说，SOP 不只是一条自动化流程，也是一份可以复制和复用的工程资产。一个项目验证有效后，其他项目不需要从头设计，只需根据自己的代码仓库和业务规则进行调整。</p>
+</div>
+<figure><img src="img/fig3.png" alt="图 3｜「DNSPod·PHP 后端·需求开发」SOP 画布：11 个节点（已发布 v36），红色虚线为质量环节的打回路径"><figcaption>图 3｜「DNSPod·PHP 后端·需求开发」SOP 画布：11 个节点（已发布 v36），红色虚线为质量环节的打回路径</figcaption></figure>
+</section>
+<section id="cases" class="article-section">
+<h2>四、典型场景：自动化流程实际如何运行</h2>
+<p>下面通过两个真实场景，介绍这套流程在日常研发中的运行方式，以及它实际带来的变化。</p>
+<h3>场景 A：日常小需求和问题修复</h3>
+<p>修改配置、增加字段、修复边界问题，是研发团队最常见的工作。这些任务单独看并不复杂，但每次都要经历理解需求、查找代码、修改、自测、提交代码和创建合并请求等步骤。</p>
+<p>当多个小需求同时出现时，这些重复步骤会占用大量时间。</p>
+<h4>一个真实案例</h4>
+<p>2026 年 11 月 16 日，我们收到一项需求：将 ES 同步过程中发送失败的 outbox 消息转入 DLQ（死信队列）。</p>
+<p>简单来说，当 Kafka 消息发送失败时，系统会生成用于业务兜底的重试消息。如果这些消息继续进入正常队列，可能打乱消息顺序，甚至覆盖正常消息内容。因此，需要把它们直接发送到专门处理异常消息的 DLQ。</p>
+<p>当天下午 16:21，这项需求被派发到 LoopForge，随后依次经过全部的流程节点：</p>
+<ul class="timeline">
+<li><strong>准备开发环境</strong><span class="dur">7 分钟</span><span class="note">随后建立代码语义索引</span></li>
+<li><strong>方案设计</strong><span class="dur">3 分钟</span></li>
+<li><strong>第一次代码实现</strong><span class="note">没有通过质量检查，被退回修改一次</span></li>
+<li><strong>独立代码审查</strong><span class="dur">17 分钟</span></li>
+<li><strong>编写单元测试</strong><span class="dur">15 分钟</span></li>
+<li><strong>完整 PHPUnit 测试</strong><span class="dur">10 分钟</span></li>
+<li><strong>提交代码并创建合并请求</strong><span class="dur">4 分钟</span></li>
+<li><strong>部署个人测试环境</strong><span class="dur">10 分钟</span></li>
+<li><strong>主干测试环境</strong><span class="note">在跨夜等待后完成部署和验证</span></li>
+<li><strong>次日上午 10:51</strong><span class="note">系统自动向企业微信群发送完成通知</span></li>
+</ul>
+<p>其中，代码被退回修改并不意味着流程失败。相反，这说明质量检查确实发现了问题，并在代码进入后续环节前将它拦了下来。</p>
+<h4>最终结果</h4>
+<p>这次任务从派发到完成共用时 <span class="num">18.5 小时</span>，其中包含排队、人工确认和跨夜等待。AI 真正执行任务的时间约为 <span class="num">77 分钟</span>。</p>
+<p>整个过程中，AI 共调用工具 524 次，消耗约 12M tokens，并生成了 50 份过程材料，包括方案、审查结果、测试记录和部署报告等。</p>
+<p>开发人员不需要持续盯着执行过程，只需在关键节点查看报告并确认结果。最终，系统成功创建了合并请求，代码经过确认后完成合入。</p>
+<p>这并不是一次偶然的成功。2026 年 10 月 26 日，系统在一天内自动完成了 11 个需求的交付，其中 9 个需求从开始到完成用时约 4.6～4.9 小时。</p>
+<figure><img src="img/fig4.png" alt="图 4｜ES 同步 DLQ 需求的运行详情：11/11 节点完成、端到端 18.5 小时、单次运行消耗约 12M tokens"><figcaption>图 4｜ES 同步 DLQ 需求的运行详情：11/11 节点完成、端到端 18.5 小时、单次运行消耗约 12M tokens</figcaption></figure>
+<figure><img src="img/fig5.png" alt="图 5｜案例：ES 同步 DLQ 需求的 SOP 各节点执行耗时（数据：LoopForge 平台）"><figcaption>图 5｜案例：ES 同步 DLQ 需求的 SOP 各节点执行耗时（数据：LoopForge 平台）</figcaption></figure>
+<h3>场景 B：让日志中的问题自动进入修复流程</h3>
+<p>业务错误日志中经常隐藏着尚未被发现的问题，例如接口超时、程序异常、鉴权失败或查询量超出限制。</p>
+<div class="compare-grid">
+<div class="compare past">
+<h4>过去：问题需要人工发现和推动</h4>
+<p>团队需要定期查看日志、筛选异常、判断问题是否真实存在，再创建工单并安排开发。完整流程大致是：</p>
+<blockquote>人工查看日志<span class="arrow">→</span>判断是否为真实问题<span class="arrow">→</span>创建工单<span class="arrow">→</span>安排开发<span class="arrow">→</span>修复和测试<span class="arrow">→</span>提交代码</blockquote>
+<p>这条链路中的每一步都需要人来推动。一旦出现更紧急的需求，日志巡检就容易被推迟。单个问题可能并不复杂，但随着工单不断增加，很容易形成积压。有些问题甚至要等到用户反馈后才会被发现。</p>
+</div>
+<div class="compare now">
+<h4>现在：问题自动进入交付流程</h4>
+<p>接入 LoopForge 后，日志巡检系统会定期分析业务错误日志。发现并确认问题后，系统会直接创建 TAPD 工单，例如“接口调用服务发现超时”或“域名注册检测超时”等问题。</p>
+<p>接下来的分类、派发和交付也由自动化任务继续完成：</p>
+<blockquote>巡检系统发现异常<span class="arrow">→</span>自动创建 TAPD 工单<span class="arrow">→</span>LoopForge 同步工单<span class="arrow">→</span>自动判断代码仓库和 SOP<span class="arrow">→</span>转入待开发状态<span class="arrow">→</span>定时任务自动派发<span class="arrow">→</span>AI 修复、审查和测试<span class="arrow">→</span>创建合并请求<span class="arrow">→</span>发送完成通知</blockquote>
+<p>修复代码、独立审查、完整测试和创建合并请求都不需要人工发起。开发人员主要负责在关键节点查看报告并确认最终结果。</p>
+</div>
+</div>
+<p>更直观的变化体现在处理周期上：过去，巡检工单创建后还要等待人工排期，有些甚至需要约 14 天才能完成；现在，部分任务当天或次日即可交付。对于持续产生的巡检问题，处理节奏也从“等待人工安排”转向了“由系统持续推进”。</p>
+</section>
+<section id="results" class="article-section">
+<h2>五、落地成效：从试点到日常使用</h2>
+<p>三个月下来，LoopForge 在 DNSPod 主站已经从小范围试点变成了日常研发的一部分。下面从接入规模、交付效率、质量把关和过程留痕四个方面说说实际效果。</p>
+<div class="table-wrap" role="region" aria-label="落地成效数据" tabindex="0">
+<table><thead><tr>
+<th>维度</th>
+<th>指标</th>
+<th>结果</th>
+</tr></thead><tbody>
+<tr>
+<td rowspan="2" style="vertical-align:middle;font-weight:700;background:#fff;">接入规模</td>
+<td>同步接入 TAPD 需求</td>
+<td>245 个</td>
+</tr>
+<tr>
+<td>其中接口异常类巡检工单</td>
+<td>113 条</td>
+</tr>
+<tr>
+<td rowspan="3" style="vertical-align:middle;font-weight:700;background:#fff;">交付效率</td>
+<td>自动化交付</td>
+<td>47 次（成功 46 次）</td>
+</tr>
+<tr>
+<td>交付成功率</td>
+<td>97.9%</td>
+</tr>
+<tr>
+<td>派发到交付的中位时间</td>
+<td>4.2 小时</td>
+</tr>
+<tr>
+<td style="vertical-align:middle;font-weight:700;background:#fff;">质量把关</td>
+<td>质量检查打回率</td>
+<td>17/41 次（41.5%）</td>
+</tr>
+<tr>
+<td rowspan="2" style="vertical-align:middle;font-weight:700;background:#fff;">过程留痕</td>
+<td>AI 工具调用</td>
+<td>18,130 次</td>
+</tr>
+<tr>
+<td>生成过程材料</td>
+<td>1,238 份</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>接入规模：从试点走向常态。</strong>试点之后，LoopForge 的使用量增长很快，单月自动化交付从 9 次增加到 31 次。用得多了，接进来的需求类型也更多：在 245 个 TAPD 需求中，接口异常类巡检工单有 113 条，接近一半。这说明 LoopForge 不只用来做产品需求，过去最容易积压的巡检问题也开始交给它处理。</p>
+<figure><img src="img/fig6.png" alt="图 6｜DNSPod 需求接入与自动交付月度趋势"><figcaption>图 6｜DNSPod 需求接入与自动交付月度趋势（数据：LoopForge 平台 API）</figcaption></figure>
+<p><strong>交付效率：自动化流程整体稳定。</strong>47 次自动化交付中有 46 次成功，成功率为 97.9%。从派发到交付的中位时间为 4.2 小时，约一半的运行在 4.2 小时内完成。场景 A 那次用了 18.5 小时，主要是跨夜等待拉长了周期，属于偏长的情况。</p>
+<p><strong>质量把关：检查环节真实拦截问题。</strong>在 41 次需求开发运行中，有 17 次被质量环节打回，打回率为 41.5%。打回并不代表流程失败，而是说明独立审查和测试正在发挥作用，让问题尽量在流程内部被发现并退回修改。</p>
+<p><strong>过程留痕：每一步都有据可查。</strong>18,130 次工具调用和 1,238 份过程材料（方案、审查意见、测试记录、部署报告等）都保存在平台上。开发人员确认结果时有依据，出了问题也能定位到具体节点。</p>
+<p>从这些数据看，LoopForge 在我们团队已经不只是试用工具，而是在承担真实的研发交付任务。</p>
+</section>
+<section id="lessons" class="article-section">
+<h2>六、实践中遇到的六个问题</h2>
+<p>上面的数据背后，是一次次试错和调整。从试点到规模化使用，我们遇到了六个比较典型的问题。</p>
+<h3>1. 单个流程节点包含的任务太多</h3>
+<p>早期设计 SOP 时，我们把多个任务放在同一个节点中，希望 AI 一次完成。实际运行后发现，任务越多、上下文越长，AI 在后半段越容易遗漏要求，输出质量也会下降。</p>
+<p class="adjust"><strong>我们的调整：</strong>一个节点只完成一项主要任务，并且要有明确的检查结果。宁可增加流程节点，也要让每一步都可以单独验证、失败后可以单独重试。</p>
+<h3>2. 开发和评审的职责没有分开</h3>
+<p>最初，我们让负责开发的 AI 在提交结果前“顺便自查”。这样做看似提高了效率，但自查很容易沿用开发时的思路，难以发现设计本身存在的问题。</p>
+<p>结果是评审通过率看起来很高，问题却经常到测试阶段才暴露。</p>
+<p class="adjust"><strong>我们的调整：</strong>开发和评审使用独立角色。评审角色只负责发现问题，不能直接修改代码。同时，我们会持续观察评审发现的问题数量，判断这个环节是否真正发挥作用。</p>
+<h3>3. 人工确认节点放得太早</h3>
+<p>最初，我们在方案设计完成后就要求人工确认。审批人需要深入阅读实现方案，一天内可能被多次打断。</p>
+<p>流程虽然自动化了，但人的注意力仍然被频繁占用。</p>
+<p class="adjust"><strong>我们的调整：</strong>把人工确认移到代码评审和自动化测试全部通过之后。前面的步骤由系统自动完成，人只在结果已经比较完整时进行最终确认。</p>
+<h3>4. 大型任务运行时间过长</h3>
+<p>当一个复杂需求在单个节点中运行太久时，AI 可能逐渐忘记前面约定的限制，导致后续实现偏离原始方案。</p>
+<p class="adjust"><strong>我们的调整：</strong>把大型需求拆分成多个较小的 story。每个 story 分别实现和验证，最后再合并结果。同时，把必须长期遵守的要求写入固定规则和可复用工具中，避免只依赖一次对话中的提示。</p>
+<h3>5. 人工审批成为新的瓶颈</h3>
+<p>当自动化流程速度提升后，等待人工确认的任务也随之增加。如果审批人没有及时处理，任务仍然会停在门禁节点。</p>
+<p class="adjust"><strong>我们的调整：</strong>为审批设置明确的处理时限和轮值机制。对于风险较低、验收标准明确的任务，可以在充分验证后采用抽查方式，减少不必要的等待。</p>
+<h3>6. 团队信任需要通过实际结果建立</h3>
+<p>刚开始试点时，团队成员普遍担心 AI 生成的代码无法直接使用，有时甚至会选择重新手写。</p>
+<p>这种担心不能只靠介绍工具能力来消除。</p>
+<p class="adjust"><strong>我们的调整：</strong>先从风险较低的任务开始，让开发人员查看代码差异、评审报告和测试结果。随着流程多次成功完成任务，以及质量节点真实拦截问题，团队逐渐建立了对这套流程的信任。</p>
+<p>最终我们发现，团队信任的不是某一次 AI 输出，而是一套可以检查、可以退回、也可以追踪责任的交付过程。</p>
+</section>
+<section id="summary" class="article-section">
+<h2>七、总结与下一步</h2>
+<p>经过三个月的实践，我们最大的体会是：要让 AI 稳定参与真实的软件交付，光提高模型能力还不够，还需要一套清晰、可检查、可重复运行的流程。</p>
+<h3>7.1 为什么这套流程能稳定跑下去</h3>
+<p>如果把这三个月的实践总结为三条经验，就是：</p>
+<h4>先把流程固定下来，再发挥 AI 的能力</h4>
+<p>方案设计、代码评审、自动化测试和部署验证这些必须执行的步骤，由 SOP 来保证，不能交给 AI 自己决定做不做。在这些步骤里面，怎么理解需求、怎么查找代码、怎么完成修改，再交给 AI 灵活处理。简单来说，流程负责划定边界，AI 负责解决边界内的问题。</p>
+<h4>从低风险、高频、容易验收的任务开始</h4>
+<p>刚开始引入 AI 自动化交付时，不适合直接拿大型系统改造来试。低风险的任务试错成本低，高频的任务能很快积累数据，验收标准明确则方便判断结果是否合格。三者结合，SOP 才能在真实运行中快速迭代。</p>
+<h4>想清楚人在哪些环节参与</h4>
+<p>人的价值不在于盯着 AI 的每一步操作，而在于处理异常、判断风险和确认最终结果。人工确认节点放在哪里、由谁负责、多长时间内必须处理，会直接决定这套流程能不能长期跑下去。</p>
+<h3>7.2 接下来的计划</h3>
+<p>目前，这套流程已经能稳定处理一部分中小型需求，但还有不少可以完善的地方。接下来我们主要做四件事：</p>
+<ul class="points">
+<li><strong>提高巡检工单的处理能力</strong>：优化运行环境的并发能力和模型成本，逐步消化现有的 68 条积压工单，同时跟上新增工单的速度。</li>
+<li><strong>让 SOP 根据运行结果持续改进</strong>：尝试启用 RSI 自我改进能力，根据评审打回、测试失败和人工返工的数据，自动分析流程问题并给出调整建议。</li>
+<li><strong>扩展更多使用场景</strong>：除了代码开发和问题修复，继续尝试调研报告、更多代码仓库和前端开发等场景。</li>
+<li><strong>把经验沉淀成可复用模板</strong>：目前已有 7 个同部门项目采用了“自动开发 + 定时代码扫描”的组合，下一步会把通用配置整理成模板，降低其他项目的接入成本。</li>
+</ul>
+<h3>7.3 给准备引入类似流程的团队</h3>
+<p>如果你的团队也打算尝试 AI 自动化交付，下面这份 Checklist 可以直接拿去对照，它来自我们这三个月踩过的坑：</p>
+<ul class="rules">
+<li>选一个低风险、高频、验收明确的场景做试点</li>
+<li>SOP 阶段拆细，每阶段可独立验证</li>
+<li>实现 / 评审 / 测试角色独立配置，避免「自己改自己审」</li>
+<li>人工门禁放在评审测试全绿之后，配审批 SLA</li>
+<li>用定时任务做「自动接单 + 自动分类」，让链路全程无人发起</li>
+<li>先小组灰度建立信任，再全组推广</li>
+</ul>
+<figure><img src="img/fig7.png" alt="图 7｜引入 LoopForge 的 6 条建议：来自 DNSPod 三个月实践的 Checklist"><figcaption>图 7｜引入 LoopForge 的 6 条建议：来自 DNSPod 三个月实践的 Checklist</figcaption></figure>
+<p class="footnote">参考资料：LoopForge GitHub <a href="https://github.com/Tencent/LoopForge">github.com/Tencent/LoopForge</a></p>
+</section>
+</div>
+  </article>
+  <aside class="bp-toc"><span class="kick" data-t="toc">本文目录</span><nav></nav><button type="button" class="bp-totop" onclick="scrollTo({top:0})"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span data-t="top">回到顶部</span></button></aside>
+ </div>
+ <section class="bp-end">
+  <div class="bp-nav"></div>
+  <div class="bp-try">
+   <div><h2 data-t="endH">想在自己的团队试试？</h2><p data-t="endSub">一条命令自托管部署，跟着使用文档跑通第一条 SOP。</p></div>
+   <div class="cta"><a class="btn-k" data-href="docs/" href="../../docs/"><span data-t="docs">阅读使用文档</span><span class="ar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="btn-t" href="https://github.com/Tencent/LoopForge" target="_blank" rel="noopener"><span data-t="star">在 GitHub 上关注</span></a></div>
+  </div>
+ </section>
+</main>
+<div id="foot"></div>
+<script src="../../site/nav.js?v=9"></script><script src="../reader-gallery.js"></script><script src="../blog.js?v=18"></script>
+</body></html>

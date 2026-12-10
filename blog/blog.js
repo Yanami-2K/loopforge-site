@@ -90,19 +90,20 @@ async function copyText(btn, pre) {
 }
 
 let posts = [];
-const loadPosts = () => (posts.length ? Promise.resolve(posts) : fetch(BLOG + 'posts.json?v=3').then(r => r.json()).then(p => (posts = p.sort((a, b) => b.date.localeCompare(a.date)))));
+const loadPosts = () => (posts.length ? Promise.resolve(posts) : fetch(BLOG + 'posts.json?v=4').then(r => r.json()).then(p => (posts = p.sort((a, b) => b.date.localeCompare(a.date)))));
 
 /* ---------- list page ---------- */
 const cover = p => `<span class="bc-cv"><img src="${BLOG}${p.cover}" alt="" loading="lazy"></span>`;
 const meta = p => `<span class="bc-meta"><span class="bc-tag" data-tag="${p.tag}">${U[L].tags[p.tag] || p.tag}</span><time datetime="${p.date}">${fmtDate(p.date)}</time><span class="bc-dot"></span><span>${U[L].min(p.minutes)}</span></span>`;
 
 const topics = {
+  'dnspod-ai-delivery-practice': ['community', 'workflow', 'automation'],
   'from-personal-agent-to-team-loop': ['practice', 'workflow'],
   'zero-to-one-first-sop': ['tutorial', 'workflow'],
   'loopforge-builds-loopforge': ['practice', 'workflow', 'automation'],
   'coding-agent-enters-rd-team': ['practice', 'automation', 'open-source']
 };
-const topicLabels = () => ({ all: Z('全部', 'All'), practice: Z('团队实践', 'In practice'), tutorial: Z('上手教程', 'Tutorials'), workflow: Z('工作流编排', 'Workflows'), automation: Z('研发自动化', 'Automation'), 'open-source': Z('开源故事', 'Open source') });
+const topicLabels = () => ({ all: Z('全部', 'All'), practice: Z('团队实践', 'In practice'), tutorial: Z('上手教程', 'Tutorials'), community: Z('社区案例', 'Community'), workflow: Z('工作流编排', 'Workflows'), automation: Z('研发自动化', 'Automation'), 'open-source': Z('开源故事', 'Open source') });
 let stopCover;
 function renderList() {
   stopCover?.();
@@ -215,7 +216,7 @@ function setupPost(relang) {
   document.querySelectorAll('[data-href]').forEach(e => { e.href = ROOT + e.dataset.href + q(); });
   const zo = document.querySelector('.bp-zh'); if (zo) zo.hidden = L === 'zh';
   document.querySelectorAll('.bp-chips').forEach(e => { e.hidden = L === 'en'; });
-  const by = document.querySelector('.bp-by'); if (by) { const t = [...by.childNodes].find(n => n.nodeType === 3 && n.nodeValue.trim()); if (t) t.nodeValue = L === 'en' ? 'LoopForge Team' : 'LoopForge 团队'; }
+  const by = document.querySelector('.bp-by'); if (by) { const t = [...by.childNodes].find(n => n.nodeType === 3 && n.nodeValue.trim()); if (t) t.nodeValue = L === 'en' ? (by.dataset.authorEn || 'LoopForge Team') : (by.dataset.author || 'LoopForge 团队'); }
 
   /* table of contents from the article's h2s */
   heads = [...art.querySelectorAll('h2')].filter(h => !h.closest('.finish'));

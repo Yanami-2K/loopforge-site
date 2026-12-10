@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>从“人盯 AI”到“流程管 AI”：LoopForge 在 DNSPod 的落地实践 · LoopForge 博客</title>
-<meta name="description" content="DNSPod 主站研发团队用三个月把方案设计、开发、独立评审、测试和交付编排成标准化流程，完成 47 次自动化交付，成功率 97.9%。">
-<meta property="og:title" content="从“人盯 AI”到“流程管 AI”：LoopForge 在 DNSPod 的落地实践"><meta property="og:description" content="DNSPod 主站研发团队用三个月把方案设计、开发、独立评审、测试和交付编排成标准化流程，完成 47 次自动化交付，成功率 97.9%。">
+<meta name="description" content="DNSPod 团队用三个月把方案设计、开发、独立评审、测试和交付编排成标准化流程，完成 47 次自动化交付，成功率 97.9%。">
+<meta property="og:title" content="从“人盯 AI”到“流程管 AI”：LoopForge 在 DNSPod 的落地实践"><meta property="og:description" content="DNSPod 团队用三个月把方案设计、开发、独立评审、测试和交付编排成标准化流程，完成 47 次自动化交付，成功率 97.9%。">
 <meta property="og:type" content="article"><meta property="og:url" content="https://loopforge.cn/blog/dnspod-ai-delivery-practice/">
 <meta property="og:image" content="https://loopforge.cn/blog/dnspod-ai-delivery-practice/img/cover-2.35.png"><meta property="article:published_time" content="2026-12-10">
 <link rel="canonical" href="https://loopforge.cn/blog/dnspod-ai-delivery-practice/">
@@ -24,8 +24,8 @@
   </div>
   <div class="bc-meta rv" data-d="60"><span class="bc-tag" data-tag="community" data-tag-label="community">社区案例</span><time datetime="2026-12-10">2026 年 12 月 10 日</time><span class="bc-dot"></span><span data-min="17">17 分钟阅读</span></div>
   <h1 class="rv" data-d="120">从“人盯 AI”到“流程管 AI”：LoopForge 在 DNSPod 的落地实践</h1>
-  <p class="bp-sum rv" data-d="200">DNSPod 主站研发团队用三个月把方案设计、开发、独立评审、测试和交付编排成标准化流程，完成 47 次自动化交付，成功率 97.9%。</p>
-  <div class="bp-by rv" data-d="260" data-author="DNSPod 主站研发团队" data-author-en="DNSPod Web Engineering Team"><span class="bl-av"><svg viewBox="12 12 88 88" fill="none" aria-hidden="true"><defs><linearGradient id="bpav" x1="19" y1="20" x2="93" y2="93" gradientUnits="userSpaceOnUse"><stop stop-color="#008DCC"/><stop offset=".48" stop-color="#526CE8"/><stop offset="1" stop-color="#8A4ED9"/></linearGradient></defs><path d="M53 72C53 59 63 52.5 73 52.5S93 59 93 72 83 91.5 73 91.5 53 85 53 72V40C53 27 44.5 20.5 36 20.5S19 27 19 40" stroke="url(#bpav)" stroke-width="7.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>DNSPod 主站研发团队<span class="bp-zh" hidden data-t="zhOnly"></span></div>
+  <p class="bp-sum rv" data-d="200">DNSPod 团队用三个月把方案设计、开发、独立评审、测试和交付编排成标准化流程，完成 47 次自动化交付，成功率 97.9%。</p>
+  <div class="bp-by rv" data-d="260" data-author="DNSPod 团队" data-author-en="DNSPod Team"><span class="bl-av"><svg viewBox="12 12 88 88" fill="none" aria-hidden="true"><defs><linearGradient id="bpav" x1="19" y1="20" x2="93" y2="93" gradientUnits="userSpaceOnUse"><stop stop-color="#008DCC"/><stop offset=".48" stop-color="#526CE8"/><stop offset="1" stop-color="#8A4ED9"/></linearGradient></defs><path d="M53 72C53 59 63 52.5 73 52.5S93 59 93 72 83 91.5 73 91.5 53 85 53 72V40C53 27 44.5 20.5 36 20.5S19 27 19 40" stroke="url(#bpav)" stroke-width="7.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>DNSPod 团队<span class="bp-zh" hidden data-t="zhOnly"></span></div>
  </header>
  <figure class="bp-cover rv" data-d="320"><span class="bc-cv"><img src="img/cover-2.35.svg" alt="从人盯 AI 到流程管 AI：LoopForge 在 DNSPod 的落地实践"></span></figure>
  <div class="bp-grid">
@@ -33,7 +33,7 @@
 <div class="article-dnspod-practice">
 <div class="article-lead">
 <p>让 AI 帮忙写代码，已经是很多研发团队的日常。但用得越多，新的问题也越明显：AI 能写代码，可谁来盯着它，把一件事从需求一路做到交付？</p>
-<p>我们是腾讯云 DNSPod 主站研发团队。过去三个月，我们基于腾讯开源的 AI 原生自进化交付平台 LoopForge，把方案设计、代码开发、独立评审、测试和交付整理成一套标准化流程：多个 AI 角色在云端按流程协作，人只在关键节点做决定。</p>
+<p>我们是腾讯云 DNSPod 团队。过去三个月，我们基于腾讯开源的 AI 原生自进化交付平台 LoopForge，把方案设计、代码开发、独立评审、测试和交付整理成一套标准化流程：多个 AI 角色在云端按流程协作，人只在关键节点做决定。</p>
 <p>到目前为止，这套流程完成了 47 次自动化交付，成功率 97.9%。日志巡检发现的问题，也可以自动建单、自动修复，再自动提交合并请求。</p>
 <p>这篇文章会从业务背景、选型思路、流程搭建、典型场景、落地数据和踩坑经验六个方面，完整分享 LoopForge 在 DNSPod 团队的使用实践，希望能给同样在探索 AI 研发提效的团队一些参考。</p>
 </div>

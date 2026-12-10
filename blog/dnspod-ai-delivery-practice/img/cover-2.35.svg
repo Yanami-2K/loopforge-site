@@ -31,5 +31,5 @@
     <text x="720" y="0" fill="#ffffff" font-size="74" font-weight="760">4.2h</text>
     <text x="720" y="54" fill="#aeb4bf" font-size="25">中位交付时间</text>
   </g>
-  <text x="180" y="900" fill="#ffffff" fill-opacity=".74" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="28" letter-spacing="2">DNSPod 主站研发团队 × LoopForge</text>
+  <text x="180" y="900" fill="#ffffff" fill-opacity=".74" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="28" letter-spacing="2">DNSPod 团队 × LoopForge</text>
 </svg>

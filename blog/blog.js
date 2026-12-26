@@ -90,13 +90,14 @@ async function copyText(btn, pre) {
 }
 
 let posts = [];
-const loadPosts = () => (posts.length ? Promise.resolve(posts) : fetch(BLOG + 'posts.json?v=4').then(r => r.json()).then(p => (posts = p.sort((a, b) => b.date.localeCompare(a.date)))));
+const loadPosts = () => (posts.length ? Promise.resolve(posts) : fetch(BLOG + 'posts.json?v=5').then(r => r.json()).then(p => (posts = p.sort((a, b) => b.date.localeCompare(a.date)))));
 
 /* ---------- list page ---------- */
 const cover = p => `<span class="bc-cv"><img src="${BLOG}${p.cover}" alt="" loading="lazy"></span>`;
 const meta = p => `<span class="bc-meta"><span class="bc-tag" data-tag="${p.tag}">${U[L].tags[p.tag] || p.tag}</span><time datetime="${p.date}">${fmtDate(p.date)}</time><span class="bc-dot"></span><span>${U[L].min(p.minutes)}</span></span>`;
 
 const topics = {
+  'dsh-plugin-guide': ['tutorial', 'workflow', 'automation'],
   'dnspod-ai-delivery-practice': ['community', 'workflow', 'automation'],
   'from-personal-agent-to-team-loop': ['practice', 'workflow'],
   'zero-to-one-first-sop': ['tutorial', 'workflow'],

@@ -1,0 +1,35 @@
+.article-dsh .section h2 {
+  padding-top: 18px;
+  border-top: 1px solid #cdd0d6;
+}
+
+.article-dsh video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #151a22;
+}
+
+.article-dsh .shot {
+  padding: clamp(6px, 1vw, 14px);
+  background: #fff;
+}
+
+.article-dsh .dsh-seek {
+  font-family: var(--mono);
+}
+
+@media (max-width: 600px) {
+  .article-dsh .code-block pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .article-dsh .table-wrap :is(td, code) {
+    white-space: normal;
+  }
+
+  .article-dsh .table-wrap :is(th, td) {
+    padding: 9px 8px;
+  }
+}

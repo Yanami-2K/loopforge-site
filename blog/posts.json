@@ -1,5 +1,17 @@
 [
   {
+    "slug": "dsh-plugin-guide",
+    "title": "LoopForge 插件上手：在 DeepSeek Harness 里跑通团队的 LOOP",
+    "title_en": "LoopForge in DeepSeek Harness: Run and Review Team Loops from Chat",
+    "summary": "装上 LoopForge 插件，在 DeepSeek Harness 对话框里 @ 一下团队流程，就能直接拉起云端交付，并在侧边栏看产物、打回返工或批准放行。用内置体验项目几分钟就能走完一遍，不用绑仓库。",
+    "summary_en": "Install the LoopForge plugin for DSH Web, trigger a team Loop with @, inspect generated artifacts, send a step back for rework, and approve the run—no Git repo required for the walkthrough.",
+    "date": "2026-12-26",
+    "author": "LoopForge 社区",
+    "tag": "tutorial",
+    "minutes": 9,
+    "cover": "dsh-plugin-guide/img/cover-2.35.png"
+  },
+  {
     "slug": "dnspod-ai-delivery-practice",
     "title": "从“人盯 AI”到“流程管 AI”：LoopForge 在 DNSPod 的落地实践",
     "title_en": "From supervising AI to managing AI workflows: LoopForge in practice at DNSPod",

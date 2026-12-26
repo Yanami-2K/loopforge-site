@@ -6,8 +6,17 @@
   <atom:link href="https://loopforge.cn/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>LoopForge 上手教程、团队落地实践与社区案例。</description>
   <language>zh-CN</language>
-  <lastBuildDate>Thu, 10 Dec 2026 08:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 26 Dec 2026 08:00:00 +0000</lastBuildDate>
   <image><url>https://loopforge.cn/favicon.svg</url><title>LoopForge 博客</title><link>https://loopforge.cn/blog/</link></image>
+  <item>
+   <title>LoopForge 插件上手：在 DeepSeek Harness 里跑通团队的 LOOP</title>
+   <link>https://loopforge.cn/blog/dsh-plugin-guide/</link>
+   <guid isPermaLink="true">https://loopforge.cn/blog/dsh-plugin-guide/</guid>
+   <pubDate>Sat, 26 Dec 2026 08:00:00 +0000</pubDate>
+   <dc:creator>LoopForge 社区</dc:creator>
+   <description>装上 LoopForge 插件，在 DeepSeek Harness 对话框里 @ 一下团队流程，就能直接拉起云端交付，并在侧边栏看产物、打回返工或批准放行。用内置体验项目几分钟就能走完一遍，不用绑仓库。</description>
+   <enclosure url="https://loopforge.cn/blog/dsh-plugin-guide/img/cover-2.35.png" length="960209" type="image/png"/>
+  </item>
   <item>
    <title>从“人盯 AI”到“流程管 AI”：LoopForge 在 DNSPod 的落地实践</title>
    <link>https://loopforge.cn/blog/dnspod-ai-delivery-practice/</link>

@@ -1,0 +1,46 @@
+.article-dsh .callout.tip {
+  border-left: 3px solid #3bb273;
+}
+
+.article-dsh .callout.warn {
+  border-left: 3px solid #e0a21b;
+}
+
+.article-dsh .dsh-more {
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid #d9dbe0;
+  color: #545c68;
+  font-size: 14.5px;
+}
+
+.article-dsh video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #151a22;
+}
+
+.article-dsh .shot {
+  padding: clamp(6px, 1vw, 14px);
+  background: #fff;
+}
+
+.article-dsh .dsh-seek {
+  font-family: var(--mono);
+}
+
+@media (max-width: 600px) {
+  .article-dsh .code-block pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .article-dsh .table-wrap :is(td, code) {
+    white-space: normal;
+  }
+
+  .article-dsh .table-wrap :is(th, td) {
+    padding: 9px 8px;
+  }
+}

@@ -1,0 +1,325 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LoopForge 插件上手：在 DeepSeek Harness 里跑通团队的 LOOP · LoopForge 博客</title>
+<meta name="description" content="装上 LoopForge 插件，在 DeepSeek Harness 对话框里 @ 一下团队流程，就能直接拉起云端交付，并在侧边栏看产物、打回返工或批准放行。用内置体验项目几分钟就能走完一遍，不用绑仓库。">
+<meta property="og:title" content="LoopForge 插件上手：在 DeepSeek Harness 里跑通团队的 LOOP"><meta property="og:description" content="装上 LoopForge 插件，在 DeepSeek Harness 对话框里 @ 一下团队流程，就能直接拉起云端交付，并在侧边栏看产物、打回返工或批准放行。用内置体验项目几分钟就能走完一遍，不用绑仓库。">
+<meta property="og:type" content="article"><meta property="og:url" content="https://loopforge.cn/blog/dsh-plugin-guide/">
+<meta property="og:image" content="https://loopforge.cn/blog/dsh-plugin-guide/img/cover-2.35.png"><meta property="article:published_time" content="2026-12-26">
+<link rel="canonical" href="https://loopforge.cn/blog/dsh-plugin-guide/">
+<meta name="referrer" content="no-referrer"><link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="LoopForge 博客" href="https://loopforge.cn/blog/feed.xml">
+<link rel="preload" href="../../site/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../site/site.css?v=39">
+<link rel="stylesheet" href="../blog.css?v=6">
+<link rel="stylesheet" href="guide.css?v=2">
+<link rel="stylesheet" href="../journal.css?v=13">
+<link rel="stylesheet" href="../../site/chrome.css?v=8">
+<link rel="stylesheet" href="../reader.css?v=5">
+<link rel="stylesheet" href="../../site/brand/layout.css"><script src="../../site/brand/interact.js"></script></head><body class="bp-page reader-edition" data-root="../../" data-slug="dsh-plugin-guide">
+<a class="skip-link" href="#main">跳到内容 / Skip to content</a>
+<div id="nav"></div>
+<main class="bp" id="main">
+ <header class="bp-head">
+  <div class="reader-imprint">
+  <a class="bp-back rv" data-d="0" data-href="blog/" href="../"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><em lang="en">Journal<span>.</span></em><span class="imprint-link" data-t="back">返回博客</span></a>
+  </div>
+  <div class="bc-meta rv" data-d="60"><span class="bc-tag" data-tag="tutorial" data-tag-label="tutorial">上手教程</span><time datetime="2026-12-26">2026 年 12 月 26 日</time><span class="bc-dot"></span><span data-min="9">9 分钟阅读</span></div>
+  <h1 class="rv" data-d="120">LoopForge 插件上手：在 DeepSeek Harness 里跑通团队的 LOOP</h1>
+  <p class="bp-sum rv" data-d="200">装上 LoopForge 插件，在 DeepSeek Harness 对话框里 @ 一下团队流程，就能直接拉起云端交付，并在侧边栏看产物、打回返工或批准放行。用内置体验项目几分钟就能走完一遍，不用绑仓库。</p>
+  <div class="bp-by rv" data-d="260" data-author="LoopForge 社区" data-author-en="LoopForge Community"><span class="bl-av"><svg viewBox="12 12 88 88" fill="none" aria-hidden="true"><defs><linearGradient id="bpav" x1="19" y1="20" x2="93" y2="93" gradientUnits="userSpaceOnUse"><stop stop-color="#008DCC"/><stop offset=".48" stop-color="#526CE8"/><stop offset="1" stop-color="#8A4ED9"/></linearGradient></defs><path d="M53 72C53 59 63 52.5 73 52.5S93 59 93 72 83 91.5 73 91.5 53 85 53 72V40C53 27 44.5 20.5 36 20.5S19 27 19 40" stroke="url(#bpav)" stroke-width="7.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>LoopForge 社区<span class="bp-zh" hidden data-t="zhOnly"></span></div>
+ </header>
+ <figure class="bp-cover rv" data-d="320"><span class="bc-cv"><img src="img/cover-2.35.png" loading="lazy" alt="在 DSH 里运行团队的 LOOP"></span></figure>
+ <div class="bp-grid">
+  <article class="bp-body article-dsh" lang="zh-CN">
+<p class="lead">平时在 DeepSeek Harness（DSH）里跟 Agent 对话改点小需求很顺手，但遇到需要开发、评审、测试、验收一路走完的正经交付，往往还是得切回 LoopForge 平台里盯流程。</p>
+<p>装上 LoopForge 插件后，这些事可以直接留在 DSH 的同一个窗口里完成：在输入框里 <code>@</code> 一下团队的角色、仓库或 Loop，流程就在云端跑起来；结果出来后，右侧面板直接看产物、做验收。比如下面这段 40 秒的演示里，自动化测试明明过了，验收人点开趋势图预览却发现画成了柱状图——他没有重开对话从头交代，而是在右侧面板里写了一句「改成折线」，直接把这次运行退回给前端开发重做，改完确认无误后才放行提 PR。</p>
+<figure>
+  <video id="demo" width="1440" height="810" controls playsinline preload="none" poster="img/preview.jpg" src="media/loopforge-dsh.mp4" aria-label="在 DSH 里运行团队的 LOOP，前端交付演示">
+    <a href="media/loopforge-dsh.mp4">下载演示视频</a>
+  </video>
+  <figcaption>40 秒演示｜在 DSH 里从 <code>@</code> 角色到打回重做、提交 PR。<a href="#delivery">按时间查看操作步骤</a></figcaption>
+</figure>
+<p>第一次上手不用一上来就绑真实业务仓库。下面我们用 LoopForge 自带的「体验项目」走一遍完整闭环——里面只有两个脚本节点和一道人工审批，从装插件、连平台到跑报告、打回重做、最终放行，十分钟内就能跑通，<strong>不会改动任何代码仓库，也不会往外提 PR。</strong></p>
+<p><a href="img/install-guide.png" download="LoopForge-DSH.png">下载四步安装长图</a>　·　<a href="#connect">已经装好了？直接去连接</a></p>
+
+<section class="section" id="install">
+<div class="section-kicker">01 · INSTALL</div>
+<h2>安装 DSH Web 和插件</h2>
+<p>开始前先确认两件事：你能登录团队的 LoopForge 实例（账号下至少有一个可用的对话模型，且在目标项目里有发起流程和审批的权限）；本机装好了 Node.js。如果还没有自己的 LoopForge 环境，可以先按<a href="../zero-to-one-first-sop/">从 0 到 1 部署 LoopForge</a> 搭一套；如果团队已经有现成实例，只需要在自己电脑上装 DSH 和插件就行。</p>
+<h3>1. 检查 Node.js 环境</h3>
+<p>打开终端（Windows 用 PowerShell，macOS / Linux 用系统终端），先确认 <code>node</code> 和 <code>npm</code> 可用：</p>
+<div class="code-block">
+  <div class="code-label">环境检查<button type="button" class="copy-btn">复制</button></div>
+  <pre><code>node -v
+npm -v</code></pre>
+</div>
+<p>找不到命令的话，去 <a target="_blank" rel="noopener" href="https://nodejs.org/zh-cn/download">Node.js 官网</a>装一个 Node.js 24 LTS，重开终端再试。</p>
+<h3>2. 安装 DeepSeek Harness</h3>
+<p>机器上如果已经装过 DSH，先跑一遍 <code>dsh --version</code> 看看版本：正好是 <code>0.2.1-rc.2</code> 就可以直接跳到下一步；如果是其他版本，建议先对照一下<a target="_blank" rel="noopener" href="https://github.com/Tencent/LoopForge/tree/dsh-v0.0.1-rc.3/integrations/dsh-plugin">插件兼容说明</a>，免得把日常在用的版本给覆盖了。</p>
+<p>还没装过的话，全局安装指定版本并核对输出（应显示 <code>0.2.1-rc.2</code>）：</p>
+<div class="code-block">
+  <div class="code-label">安装 DeepSeek Harness<button type="button" class="copy-btn">复制</button></div>
+  <pre><code>npm install -g @deepseek-ai/dsh@0.2.1-rc.2
+dsh --version</code></pre>
+</div>
+<h3>3. 安装 LoopForge 插件</h3>
+<p>如果 <code>dsh web</code> 这会儿正开着，先回终端按 <code>Ctrl + C</code> 停掉，再把插件装进 <code>web</code> 配置里，顺手列一下已安装的包确认版本：</p>
+<div class="code-block">
+  <div class="code-label">安装 LoopForge 插件<button type="button" class="copy-btn">复制</button></div>
+  <pre><code>dsh plugin --profile web add loopforge-dsh@0.0.1-rc.3
+dsh plugin --profile web list --depth 0</code></pre>
+</div>
+<p>列表里能看到 <code>loopforge-dsh@0.0.1-rc.3</code> 就算装妥了。</p>
+<div class="callout tip"><strong>关于版本号</strong>官方文档里写的是 <code>loopforge-dsh@rc</code>，会自动拉最新的候选版；这里锁死具体版本号是为了和下文截图里的界面保持一致（本文实测环境为 Linux、Node.js 24.22.3、npm 11.19.1）。</div>
+<h3>4. 启动 DSH Web</h3>
+<div class="code-block">
+  <div class="code-label">启动 DSH Web<button type="button" class="copy-btn">复制</button></div>
+  <pre><code>dsh web</code></pre>
+</div>
+<p>终端别关，浏览器一般会自动弹开；没自动打开的话，复制终端里打印出的完整本地地址贴进浏览器就行。首次启动如果弹出「预览版说明」，点「继续」即可。</p>
+<div class="callout warn"><strong>注意保护本地地址</strong>终端输出的本地地址里可能带有登录令牌，别直接转发给别人，截图时也记得避开地址栏。</div>
+<p>点开左侧 <strong>「插件」</strong>，拉到下面的 <strong>「已安装插件」</strong>，看到 LoopForge 且右侧开关已经打开，就可以连平台了。</p>
+<figure>
+  <div class="shot"><img src="img/installed.png" width="1366" height="92" loading="lazy" alt="已安装插件列表中的 LoopForge 插件项与开启状态开关"></div>
+  <figcaption>图 1｜已安装插件列表：确认右侧开关处于开启状态，点击 LoopForge 进入配置</figcaption>
+</figure>
+</section>
+
+<section class="section" id="connect">
+<div class="section-kicker">02 · CONNECT</div>
+<h2>连接 LoopForge 实例</h2>
+<h3>在 Studio 里建一把个人访问密钥</h3>
+<p>登录 LoopForge Studio，进入 <strong>「设置 → 访问密钥」</strong>（也可以直接在实例根地址后面拼 <code>/#access</code> 跳过去）。给密钥起个好认的名字，比如 <code>DSH Web</code>，选好有效期后点「创建访问密钥」。</p>
+<figure>
+  <div class="shot"><img src="img/access.png" width="1236" height="85" loading="lazy" alt="LoopForge Studio 中创建名为 DSH Web 的个人访问密钥"></div>
+  <figcaption>图 2｜创建个人访问密钥：按设备分开命名，后续需要停用时方便单独撤销</figcaption>
+</figure>
+<p>复制这串以 <code>afp_</code> 开头的密钥即可——连插件只用这一把个人密钥，管理员密码、环境令牌或 MCP 提示词都用不上。</p>
+<h3>在 DSH 里填入地址和密钥</h3>
+<p>切回 DSH 的 <strong>「插件 → LoopForge」</strong>，在「连接」区域填好两项信息：</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>填什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LoopForge 地址</td>
+<td>团队实例的根地址，例如 <code>https://loopforge.example.com</code>（注意去掉末尾的 <code>/#access</code> 或 <code>/mcp</code>）</td>
+</tr>
+<tr>
+<td>访问密钥</td>
+<td>刚才复制的 <code>afp_</code> 个人密钥；插件会保存在本机 DSH 凭据库，不会把明文写进配置文件</td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure>
+  <div class="shot"><img src="img/config.png" width="1988" height="1232" loading="lazy" alt="DSH 中 LoopForge 插件的连接配置页面"></div>
+  <figcaption>图 3｜插件连接配置：填入实例根地址与个人访问密钥</figcaption>
+</figure>
+<p>点 <strong>「保存」</strong> 后插件会自动测试连通性。连上后会显示当前账号能访问的项目数（数量因账号权限而异，只要下一步能选到目标项目就行）。</p>
+<figure>
+  <div class="shot"><img src="img/connected.png" width="1064" height="62" loading="lazy" alt="连接成功状态栏，显示当前账号可访问的项目数"></div>
+  <figcaption>图 4｜连接成功：状态栏会显示当前账号可访问的项目数量</figcaption>
+</figure>
+<h3>顺手配好新会话默认值</h3>
+<p>接着往下拉，把新会话的几个默认项定好，免得每次开对话都要重选：</p>
+<ul>
+  <li><strong>执行机器</strong>：选 <strong>LoopForge 云端</strong>（只对之后新建的会话生效，已有的会话保持原样）；</li>
+  <li><strong>默认项目</strong>：选 <strong>LoopForge 体验项目</strong>；</li>
+  <li><strong>默认审批方式</strong>：选 <strong>请求批准</strong>——这样助手在真正发起流程前会先出个草稿让你确认，不会擅自跑起来。</li>
+</ul>
+<p>选完再点一次保存。</p>
+<figure>
+  <div class="shot"><img src="img/default.png" width="1064" height="249" loading="lazy" alt="新会话默认值设置：默认项目为体验项目，默认审批方式为请求批准"></div>
+  <figcaption>图 5｜新会话默认值：指向体验项目，并保留「请求批准」的人工确认</figcaption>
+</figure>
+<p>如果团队实例里没有内置体验项目，挑一条允许测试、带人工审批节点的已发布 Loop 也一样，只是后面看到的节点名和产出文件会随你们自己的流程定义变化。</p>
+</section>
+
+<section class="section" id="reference">
+<div class="section-kicker">03 · REFERENCE</div>
+<h2>用 @ 引用并启动流程</h2>
+<p>从 DSH 左侧 <strong>LoopForge</strong> 工作区新建会话，确认输入框上方已经切到了「LoopForge 体验项目」。这个工作区里的对话直接连着 LoopForge 平台助手，背后走的是你在平台上配好的 CLI 和模型。</p>
+<p>先点输入框右下角的模型按钮，左列选 CLI、右列选模型。这里用的是 <strong>DeepSeek Harness → DeepSeek V4.1 Flash</strong>，换成团队配好的其他组合也可以——虽然体验项目里的脚本节点本身不调模型，但通过对话发指令、生成启动草稿还是得有一个可用模型撑着。</p>
+<figure>
+  <div class="shot"><img src="img/models.png" width="1078" height="588" loading="lazy" alt="DSH 输入框右下角的 CLI、模型与思考强度选择菜单"></div>
+  <figcaption>图 6｜模型与 CLI 选择：在同一菜单里选定 CLI、模型和思考强度</figcaption>
+</figure>
+<p>选好后，在输入框里敲一个 <code>@</code>，当前项目能引用的对象都会弹出来：单点找人干活就选 <strong>「角色」</strong>，想按团队编好的多步流水线推进就选 <strong>「Loop」</strong>，要回头查以前的记录就选 <strong>「运行」</strong>（此外还能直接引用技能、需求、仓库和知识库）。</p>
+<figure>
+  <div class="shot"><img src="img/reference.png" width="1257" height="615" loading="lazy" alt="项目会话中键入 @ 后弹出的可引用对象菜单"></div>
+  <figcaption>图 7｜项目会话中的 <code>@</code> 引用菜单：支持按角色、Loop、运行、需求与仓库快速引用</figcaption>
+</figure>
+<p>接着输入 <code>@平台验收</code>，从 <strong>Loop</strong> 分组里选中 <strong>「平台验收 · 脚本与审批」</strong>（如果搜出来还带着一条 <code>run-</code> 开头的同名项，那是历史运行记录，别选错了；第一次跑通常只会看到 Loop 本身）。</p>
+<p>选中后输入框里会多出一个蓝色引用标签，在后面接上下面这段话发出去：</p>
+<div class="code-block prompt">
+  <div class="code-label">会话提示词<button type="button" class="copy-btn">复制</button></div>
+  <pre><code>请在当前项目中启动一次这个 Loop，运行输入为「DSH 首次验收」。只启动一次，人工审批留给我。</code></pre>
+</div>
+<figure>
+  <div class="shot"><img src="img/prompt.png" width="1355" height="273" loading="lazy" alt="发送前的输入框状态：已选定体验项目、蓝色 Loop 引用、请求批准与模型"></div>
+  <figcaption>图 8｜发送前核对：确认顶部项目、蓝色 Loop 引用、审批方式和模型都已就绪</figcaption>
+</figure>
+</section>
+
+<section class="section" id="start">
+<div class="section-kicker">04 · START &amp; PREVIEW</div>
+<h2>核对启动参数，查看产物</h2>
+<p>因为刚才选了「请求批准」，助手不会直接替你下单，而是先提交一份启动草稿。看到输入框上方冒出「确认：启动运行」的提示条，点 <strong>「去处理」</strong>（或者直接展开右侧面板，进 <strong>「LoopForge → 待处理」</strong>）。</p>
+<p>在「确认平台写入」卡片里展开 <strong>「查看参数」</strong>，确认这次调的是 <code>runs_start</code>，<code>projectId</code> 为 <code>welcome</code>、<code>workflowId</code> 为 <code>welcome-workflow</code>、<code>input</code> 是「DSH 首次验收」，没问题就点一下 <strong>「确认并执行」</strong>。</p>
+<figure>
+  <div class="shot"><img src="img/start.png" width="1988" height="1232" loading="lazy" alt="右侧待处理面板展开 runs_start 启动参数并等待点击确认并执行"></div>
+  <figcaption>图 9｜第一道确认：核对 <code>runs_start</code> 的启动参数，再决定是否放行</figcaption>
+</figure>
+<div class="callout tip"><strong>左边写「已完成」，右边写「等你审批」是怎么回事？</strong>别被两个状态绕晕了——左侧的「已完成」只是说明助手把“启动流程”这个动作交差了；真正的 Loop 正在云端跑，并且停在人工审批节点上等你拍板。想看实时进度，切到右侧 <strong>「产物」</strong> 标签展开运行卡片就行。</div>
+<figure>
+  <div class="shot"><img src="img/waiting.png" width="892" height="638" loading="lazy" alt="右侧产物面板中的运行卡片：第一步已完成，第二步等你审批，第三步未开始"></div>
+  <figcaption>图 10｜运行进度一览：第一步脚本已跑完，第二步「请确认验收报告」停在等你审批，第三步尚未启动</figcaption>
+</figure>
+<p>点开下方「文件」里的 <strong>welcome</strong>，右侧直接就能预览第一步生成的 <code>reports/welcome.md</code>。正文里那句“已验证：……人工审批与恢复”是示例脚本自带的固定文案，并不代表审批已经自动通过——流程有没有往下走，还是以运行卡片里的节点状态为准。</p>
+<figure>
+  <div class="shot"><img src="img/report.png" width="892" height="409" loading="lazy" alt="在右侧面板预览第一步生成的 reports/welcome.md 验收报告"></div>
+  <figcaption>图 11｜右侧直接预览 <code>reports/welcome.md</code>：不用跳出 DSH，边看产物边做决定</figcaption>
+</figure>
+</section>
+
+<section class="section" id="review">
+<div class="section-kicker">05 · REVIEW &amp; REWORK</div>
+<h2>批准放行，或打回重做</h2>
+<p>切回 <strong>「待处理 → Loop 人工门禁」</strong>，核对当前停在第 2/3 步「请确认验收报告」、运行输入和上一步产出的 <code>welcome</code> 文件。走到这里有两条路可以试：报告没问题就直接放行；想顺手体验返工机制，也可以故意打回一次再批。</p>
+<h3>直接批准，走完最后一步</h3>
+<p>确认报告无误后点 <strong>「批准」</strong>，卡住的流程就会继续往下跑。切回「产物」展开这条运行，三个节点应该全部变绿显示「已完成」。</p>
+<figure>
+  <div class="shot"><img src="img/approve.png" width="892" height="511" loading="lazy" alt="Loop 人工门禁卡片，提供打回与批准两个操作按钮"></div>
+  <figcaption>图 12｜第二道确认：针对当前报告点击「批准」，流程才会继续执行收尾脚本</figcaption>
+</figure>
+<p>这时运行状态会从 <code>waiting</code> 变成 <code>succeeded</code>，文件区里能看到三份按阶段留痕的 Markdown：</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>对应内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reports/welcome.md</code></td>
+<td>第一步脚本生成的验收报告</td>
+</tr>
+<tr>
+<td><code>decision.md</code></td>
+<td>审批记录，里面会写明「人工批准继续」</td>
+</tr>
+<tr>
+<td><code>completed.md</code></td>
+<td>审批通过后，最后一步脚本写下的完成记录</td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure>
+  <div class="shot"><img src="img/complete.png" width="892" height="409" loading="lazy" alt="预览最后一步生成的 completed.md 完成记录"></div>
+  <figcaption>图 13｜打开 <code>completed.md</code>，确认批准后的收尾步骤已执行完毕</figcaption>
+</figure>
+<h3>打回上游节点，走一遍返工复验</h3>
+<p>想把“打回重做”也摸熟的话，可以换个输入（比如「DSH 打回复验」）再起一次流程。等它再次停在审批节点时，点左边的 <strong>「打回…」</strong>，写明打回原因（例如「请重新生成验收报告，复验脚本能否再次执行」），在「退回到」里选中 <strong>「生成验收报告」</strong>，最后点 <strong>「确认打回」</strong>。</p>
+<figure>
+  <div class="shot"><img src="img/reject.png" width="809" height="449" loading="lazy" alt="打回弹窗：填写打回原因并选择退回到生成验收报告节点"></div>
+  <figcaption>图 14｜填写打回原因并指定退回节点：返工意见会一并带回上游</figcaption>
+</figure>
+<p>稍等一会儿，同一条运行会重新回到「请确认验收报告」节点，点开新生成的报告看一眼再点「批准」就行。因为体验项目跑的是固定脚本，重跑后拿到的内容和第一遍一样；换到真实的研发 Loop 里，负责返工的 Agent 角色会读到你刚填的打回意见，照着改完实现再重新交卷。</p>
+<figure>
+  <div class="shot"><img src="img/reworked.png" width="841" height="890" loading="lazy" alt="打回复验后同一条运行下留存的两轮 welcome 报告文件"></div>
+  <figcaption>图 15｜打回复验后的产物区：同一条运行里完整留存了两轮生成的 <code>welcome</code> 报告</figcaption>
+</figure>
+<p>跑完后文件区里会出现两份同名 <code>welcome</code> 报告，这不是不小心多起了一条流程——在这条运行里，<strong>「生成验收报告」和「人工审批」各走了 2 轮，收尾脚本只在最后批准后跑了 1 次</strong>，每一轮的产物都会保留下来（实在拿不准，核对一下运行编号就能确认是同一条流水线）。</p>
+</section>
+
+<section class="section" id="delivery">
+<div class="section-kicker">06 · IN PRACTICE</div>
+<h2>真实场景：前端交付的重试与打回</h2>
+<p>跑通体验项目的审批和打回后，再回头看开头那段 40 秒的「前端交付」演示就一目了然了——团队把前端开发、代码评审、自动化测试、人工验收和提交 PR 串成了一条 Loop。点击下表里的时间点，可以直接跳到视频对应位置回看：</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>片中时间</th>
+<th>操作</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="dsh-seek" href="media/loopforge-dsh.mp4#t=9">00:09</a></td>
+<td><code>@</code> 前端工程师，要求「标题居中」</td>
+<td>改个小样式、不用走整套流水线时，单拉一个角色改完，去「改动」页逐行看 diff</td>
+</tr>
+<tr>
+<td><a class="dsh-seek" href="media/loopforge-dsh.mp4#t=15">00:15</a></td>
+<td><code>@</code> 前端交付，输入「加张趋势图」</td>
+<td>正式需求需要评审、测试和人工验收把关时，直接引用团队编好的 Loop</td>
+</tr>
+<tr>
+<td><a class="dsh-seek" href="media/loopforge-dsh.mp4#t=23">00:23</a></td>
+<td>在失败的自动化测试节点点「重试」</td>
+<td>先查清报错原因；如果只是环境抖动这类重跑即可解决的问题，原地重试该节点</td>
+</tr>
+<tr>
+<td><a class="dsh-seek" href="media/loopforge-dsh.mp4#t=26">00:26</a></td>
+<td>打开 <code>趋势图.html</code> 预览</td>
+<td>自动化测试全绿不代表视觉和业务对了，产物页里直接开预览核对效果</td>
+</tr>
+<tr>
+<td><a class="dsh-seek" href="media/loopforge-dsh.mp4#t=29">00:29</a></td>
+<td>打回到「前端开发」，填写「改成折线」</td>
+<td>交付物不符合预期，把修改意见直接退回给需要改代码的上游步骤</td>
+</tr>
+<tr>
+<td><a class="dsh-seek" href="media/loopforge-dsh.mp4#t=32">00:32</a></td>
+<td>再次预览，确认后点击批准</td>
+<td>放行后，流程自动接着走完最后一个「提交 PR」节点</td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure>
+  <div class="shot"><img src="img/review.jpg" width="1440" height="810" loading="lazy" alt="演示视频中的人工验收画面：填写改成折线并退回前端开发"></div>
+  <figcaption>图 16｜演示片段：验收人在人工门禁处填写修改意见，将任务退回「前端开发」</figcaption>
+</figure>
+<p>演示里为了省时间只写了四个字「改成折线」，真正在团队里用时，打回意见写得越具体，返工一次过的概率越高——比如顺手把坐标轴、数据标签和需要附带的预览说明白：“横轴保留周一到周日，柱状图改成折线图，每个点标出当日需求数，重跑测试后附上 HTML 预览”。</p>
+<div class="callout tip"><strong>权限与范围说明</strong>实际能看到哪些操作按钮（重试、打回、提交 PR），取决于流程本身的定义、节点当前状态以及你的账号权限。上文用来练手的体验项目只产出 Markdown，不会动仓库、也不会提 PR。</div>
+</section>
+
+<section class="section" id="faq">
+<div class="section-kicker">07 · FAQ</div>
+<h2>常见问题</h2>
+<h3>装完之后，在 DSH 里找不到 LoopForge 插件？</h3>
+<p>在你启动 DSH Web 的同一个终端环境里跑一下 <code>dsh plugin --profile web list --depth 0</code>。如果列表里压根没有它，八成是安装命令漏了 <code>--profile web</code>；如果列表里已经在，把当前跑着的 <code>dsh web</code> 进程停掉重新拉起就行——光刷新浏览器页面不会加载刚装好的插件。</p>
+<h3>插件明明显示“已连接”，一发消息却报 401？</h3>
+<p>先看报错究竟是哪一侧抛出来的。我们实测时用默认的 CodeBuddy 发第一条消息，虽然插件能正常拉出项目列表，发对话却报了 CodeBuddy API Key 鉴权失败；新开一个会话切到平台已配好的 DeepSeek Harness 后立刻就好了。碰到 401 先查一下你选中的那个 CLI 对应的站点和模型凭据；只有当报错明确指向 LoopForge 拒绝访问密钥时，才需要回 Studio 检查个人密钥是不是过期或被撤销了。</p>
+<h3>消息发不出去，或者右侧看不到待处理项？</h3>
+<p>如果执行机器选的是自有机器，先确认它在线且当前项目允许调用，也可以直接切回「LoopForge 云端」重开会话。如果消息已经发出去、右侧面板没刷出来，先核对一下审批模式和运行状态，点一下面板右上角的刷新按钮，别急着重复发起。真要提单排查的话，<strong>记得在重启 DSH 之前</strong>去「插件 → LoopForge → 诊断」把诊断信息复制下来——进程一重启，内存里的追踪记录就清掉了。</p>
+<h3>怎么撤销权限或卸载插件？</h3>
+<p>临时停用只需回 Studio 的「访问密钥」页面把对应密钥撤销即可。要彻底卸载，运行 <code>dsh plugin --profile web remove loopforge-dsh</code> 再重启 DSH Web；如果想连同本机存的凭据一并清干净，可以参考<a target="_blank" rel="noopener" href="https://github.com/Tencent/LoopForge/tree/dsh-v0.0.1-rc.3/integrations/dsh-plugin#uninstall">插件卸载说明</a>。</p>
+<p class="dsh-more"><strong>延伸阅读：</strong><a href="../../docs/">LoopForge 使用文档</a> · <a target="_blank" rel="noopener" href="https://www.npmjs.com/package/loopforge-dsh?activeTab=versions">loopforge-dsh 版本记录</a> · <a href="../multi-repo-end-to-end-delivery/">多仓端到端交付实战</a></p>
+</section>
+  </article>
+  <aside class="bp-toc"><span class="kick" data-t="toc">本文目录</span><nav></nav><button type="button" class="bp-totop" onclick="scrollTo({top:0})"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span data-t="top">回到顶部</span></button></aside>
+ </div>
+ <section class="bp-end">
+  <div class="bp-nav"></div>
+  <div class="bp-try">
+   <div><h2 data-t="endH">想在自己的团队试试？</h2><p data-t="endSub">一条命令自托管部署，跟着使用文档跑通第一条 SOP。</p></div>
+   <div class="cta"><a class="btn-k" data-href="docs/" href="../../docs/"><span data-t="docs">阅读使用文档</span><span class="ar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="btn-t" href="https://github.com/Tencent/LoopForge" target="_blank" rel="noopener"><span data-t="star">在 GitHub 上关注</span></a></div>
+  </div>
+ </section>
+</main>
+<div id="foot"></div>
+<script src="../../site/nav.js?v=9"></script><script src="../reader-gallery.js"></script><script src="../blog.js?v=19"></script>
+<script src="guide.js?v=1"></script>
+</body></html>

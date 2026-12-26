@@ -1,6 +1,17 @@
-.article-dsh .section h2 {
+.article-dsh .callout.tip {
+  border-left: 3px solid #3bb273;
+}
+
+.article-dsh .callout.warn {
+  border-left: 3px solid #e0a21b;
+}
+
+.article-dsh .dsh-more {
+  margin-top: 32px;
   padding-top: 18px;
-  border-top: 1px solid #cdd0d6;
+  border-top: 1px solid #d9dbe0;
+  color: #545c68;
+  font-size: 14.5px;
 }
 
 .article-dsh video {

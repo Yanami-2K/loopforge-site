@@ -1,0 +1,114 @@
+/* Journal and article entry points */
+.j-feed .lf-open,.lf-invite .lf-open{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 20px;background:#f7f7f6;color:#111319;border:0;border-radius:30px;font:600 15px var(--sans);letter-spacing:0;cursor:pointer;transition:background .18s;flex:none}
+.j-feed .lf-open{margin-right:25px}
+.j-feed .lf-open:hover,.lf-invite .lf-open:hover{background:#dfe5ff}
+.lf-open .ic{width:18px;height:18px}
+.lf-invite{margin-block:40px 60px;display:flex;align-items:center;justify-content:space-between;gap:25px;background:linear-gradient(90deg,#07080a 35%,#090a0ecc 54%,#090a0e33),#07080a url(../site/home/lunar-highlands.webp) right 33% / 65% auto no-repeat;color:white;padding:clamp(28px,4vw,62px);border-radius:14px}
+.lf-invite small,.lf-wording{font:600 22px/1.25 var(--sans);letter-spacing:-.04em;color:white}
+.lf-invite i,.lf-wording i{font:italic 1.16em/1 Editorial,serif;letter-spacing:-.045em;color:#bfcaff}
+.lf-invite h2{font:600 clamp(23px,3vw,34px)/1.3 var(--sans);margin:24px 0 8px;letter-spacing:-.035em;color:white}
+.lf-invite p{font:400 15px/1.65 var(--sans);color:#d8dbe3;margin:0}
+
+/* Submission dialog */
+html:has(#lf-contribute[open]){overflow:hidden}
+#lf-contribute{position:fixed;inset:0;padding:0;margin:auto;width:min(912px,calc(100% - 48px));max-width:none;max-height:calc(100dvh - 40px);border:none;border-radius:19px;background:#fdfdfc;color:#16161a;box-shadow:0 28px 120px #03071766;overscroll-behavior:contain;font:400 15px/1.55 var(--sans);text-align:left;letter-spacing:0}
+#lf-contribute::backdrop{background:#10121f85;backdrop-filter:blur(6px)}
+#lf-contribute *{box-sizing:border-box}
+#lf-contribute button{cursor:pointer}
+#lf-contribute h2{margin:0;letter-spacing:-.035em;font:620 29px/1.24 var(--sans);outline:none}
+#lf-contribute .ic{height:19px;width:19px}
+.lf-shell{display:grid;grid-template-columns:41% 59%}
+.lf-poster{position:relative;overflow:hidden;background:radial-gradient(ellipse at 96% 65%,#1a244a7a,transparent 52%),linear-gradient(#090b10 48%,#090b10e8 63%,#090b1000 91%),#090b10 url(../site/home/lunar-highlands.webp) center 100%/100% auto no-repeat;padding:42px 32px 250px 36px;color:#fff}
+#lf-contribute .lf-poster h2{font-size:clamp(30px,3.8vw,40px);letter-spacing:-.04em;line-height:1.24;margin:40px 0 16px;color:white}
+.lf-poster p{font:400 15px/1.8 var(--sans);color:#d3d5de;margin:0}
+.lf-sky{position:absolute;bottom:2%;left:0;width:100%}
+.lf-side{position:relative;align-self:center;min-width:0;padding:38px 44px 32px}
+.lf-close{position:absolute;right:23px;top:23px;background:none;display:grid;place-items:center;width:34px;height:34px;border:none;color:#4c4c50;border-radius:50%}
+.lf-close:hover{background:#eeeef2}
+.lf-kicker{display:flex;align-items:center;gap:11px;font:550 13px/1.5 var(--sans);color:#4058cc;margin:0 0 13px}
+.lf-kicker span{font:500 11px/1 var(--mono);color:#757582;letter-spacing:.07em;padding-left:12px;border-left:1px solid #c1c2cc}
+.lf-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0;margin:24px 0}
+.lf-grid li{display:flex;flex-direction:column;align-items:flex-start;padding:17px 18px 15px;position:relative;border:1px solid #dcdde3;background:#fff;border-radius:12px;list-style:none}
+.lf-grid strong{font:600 17px/1.4 var(--sans);margin:12px 0 3px}
+.lf-grid small{font:400 13px/1.5 var(--sans);color:#676772}
+@media(max-width:890px){
+.lf-side{padding-inline:28px}.lf-poster{padding-inline:24px}.lf-grid li{padding:14px}.lf-grid small{font-size:12px}
+}
+@media(max-width:740px){
+#lf-contribute{width:min(calc(100% - 24px),480px);max-height:calc(100dvh - 24px);border-radius:16px}
+.lf-shell{display:block}
+.lf-poster{padding:21px 20px 22px;background-size:auto,auto,65% auto;background-position:center,center,right bottom;background-image:linear-gradient(90deg,#090b10 33%,transparent 88%),linear-gradient(#090b10 12%,transparent),url(../site/home/lunar-highlands.webp)}
+.lf-wording{font-size:17px}
+#lf-contribute .lf-poster h2{font-size:24px;margin:17px 0 0}
+.lf-poster p{display:none}
+.lf-sky{width:46%;left:auto;right:1%;bottom:-17%}
+.lf-side{padding:22px 20px 20px;position:static}
+.lf-close{top:12px;right:12px;background:#ffffff21;color:white}
+.lf-close:hover{background:#ffffff36}
+.lf-kicker{margin-bottom:8px}
+#lf-contribute .lf-side h2{font-size:24px}
+.lf-grid{margin:18px 0;gap:9px}
+.lf-grid li{padding:13px 10px}
+.lf-grid li>svg{width:21px;height:21px}
+.lf-grid strong{margin:8px 0 2px;font-size:16px}
+.lf-grid small{font-size:clamp(10px,3vw,13px)}
+.lf-invite{align-items:flex-start;flex-direction:column;background-size:auto,cover}
+.j-feed .lf-open{margin-right:18px;padding:0 15px;font-size:14px;min-height:38px}
+}
+@media(prefers-reduced-motion:no-preference){#lf-contribute[open]{animation:lf-enter .24s ease-out}@keyframes lf-enter{from{opacity:0;translate:0 7px}}}
+.bp .lf-invite{max-width:1048px;width:calc(100% - 96px);margin-inline:auto}
+@media(max-width:740px){.bp .lf-invite{width:calc(100% - 36px)}.lf-sky{max-width:175px}.lf-close{z-index:1}}
+@media(min-width:741px){.lf-poster{background-size:auto,auto,100% 50%}.lf-sky{bottom:5%}}
+
+/* Submission links and GitHub walkthrough */
+.lf-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#lf-contribute .lf-actions a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:28px;font:600 15px/1.2 var(--sans);text-decoration:none;transition:background .16s,border-color .16s}
+.lf-actions .lf-primary{background:#16171b;color:white}
+.lf-actions .lf-primary:hover{background:#344bc2}
+.lf-actions .lf-pr{border:1px solid #bfc1cc;color:#16171b;background:white}
+.lf-actions .lf-pr:hover{background:#f0f3ff;border-color:#435cdc}
+.lf-pr .mk{width:19px;height:19px}
+#lf-contribute .lf-actions .ic{width:17px;height:17px;stroke-width:2}
+@media(max-width:740px){
+.lf-actions{gap:9px}
+#lf-contribute .lf-actions a{font-size:clamp(12px,3.5vw,15px);gap:4px;min-height:44px}
+.lf-pr .mk{width:16px;height:16px}
+}
+@media(max-width:355px){.lf-actions{grid-template-columns:1fr}}
+.lf-grid li>svg{color:#445ac6}
+#lf-contribute [hidden]{display:none!important}
+.lf-help,.lf-back{display:flex;align-items:center;gap:6px;margin:13px auto -6px;padding:5px 0;border:0;font:500 13px/1.5 var(--sans);color:#5e6271;background:none}
+.lf-back{margin:-5px 0 14px;color:#4058cc}
+.lf-help:hover,.lf-back:hover{color:#354fc9;text-decoration:underline;text-underline-offset:4px}
+#lf-contribute :is(.lf-help,.lf-back) .ic{width:16px;height:16px}
+.lf-steps{padding:0;list-style:none;margin:26px 0 24px;counter-reset:step}
+.lf-steps li{position:relative;padding:0 0 20px 44px;counter-increment:step}
+.lf-steps li:last-child{padding-bottom:0}
+.lf-steps li:before{position:absolute;left:0;top:-1px;content:counter(step,decimal-leading-zero);display:grid;place-items:center;width:28px;height:28px;border:1px solid #ccd4fc;border-radius:50%;font:500 12px var(--mono);color:#334ec3;background:#f4f6ff}
+.lf-steps li:not(:last-child):after{position:absolute;left:14px;top:32px;bottom:4px;width:1px;content:"";background:#d9def3}
+.lf-steps strong{display:block;font:600 16px/1.55 var(--sans);letter-spacing:-.01em}
+.lf-steps p{margin:4px 0 0;font:400 14px/1.65 var(--sans);color:#60616c;text-wrap:pretty}
+.lf-steps a{color:#4058cc;text-decoration:none;font-weight:500}
+.lf-steps a:hover{text-decoration:underline;text-underline-offset:3px}
+#lf-contribute .lf-steps a .ic{width:15px;height:15px;vertical-align:-2px;margin-left:3px}
+.lf-steps code{color:#202334;font:500 13px var(--mono);white-space:nowrap}
+.lf-command{position:relative;display:flex;align-items:center;justify-content:space-between;background:#f5f6f9;border:1px solid #e3e5ec;border-radius:8px;padding:0 4px 0 13px;margin:10px 0 0;gap:5px}
+.lf-command button{margin-left:auto;display:grid;place-items:center;color:#54586a;background:none;min-width:36px;height:38px;padding:0;border:none}
+.lf-command button:hover{color:#4058cc}
+.lf-command span:not(:empty){position:absolute;right:0;bottom:calc(100% + 3px);font-size:12px;color:#fff;background:#202334;border-radius:5px;padding:4px 9px}
+.lf-guide .lf-actions{display:block}
+@media(max-width:740px){
+.lf-shell:has(.lf-pick[hidden]) .lf-poster :is(h2,.lf-sky){display:none}
+.lf-back{margin-bottom:10px}
+.lf-steps{margin:22px 0}
+.lf-steps li{padding:0 0 17px 37px}
+.lf-steps strong{font-size:15px}
+.lf-steps p{font-size:13px}
+.lf-steps code{font-size:12px}
+.lf-command{padding-left:8px}
+.lf-command code{font-size:clamp(10px,3.1vw,12px)}
+.lf-command button{min-width:30px}
+.lf-help{font-size:12px;margin-top:10px}
+}
+@media(max-width:359px){.lf-command{margin-left:-37px;z-index:1}}
+#lf-contribute .lf-actions .mk{color:inherit;fill:currentColor;width:18px;height:18px}

@@ -184,7 +184,7 @@ function setupSearch() {
     results.innerHTML = matches.length ? matches.map(p => `<a href="${BLOG}${p.slug}/${q()}"><small>${p.date} / ${esc(U[L].tags[p.tag] || p.tag)}</small><strong>${esc(T(p, 'title'))}</strong></a>`).join('') : `<p>${Z('没有找到匹配的文章，试试其他关键词。', 'No matching articles. Try another keyword.')}</p>`;
   };
   const open = async () => {
-    if (dialog.open) return;
+    if (dialog.open || document.querySelector('#lf-contribute[open]')) return;
     await loadPosts(); show(); dialog.showModal(); input.focus();
     if (!bodyIndex) {
       const entries = await Promise.all(posts.map(async p => {
@@ -330,22 +330,153 @@ function onScroll() {
   spy();
 }
 
+/* ---------- Community submissions ---------- */
+function setupContributions() {
+  document.getElementById('lf-contribute')?.remove();
+  document.querySelector('.lf-invite')?.remove();
+  const repo = 'https://github.com/Yanami-2K/loopforge-site';
+  const compare = repo + '/compare?expand=1';
+  const survey = 'https://wj.qq.com/s2/29204327/go3o/';
+  const ghMark = document.querySelector('#nav .ghs .mk')?.outerHTML || '';
+  const types = [
+    [Z('图文教程','Article'), Z('使用技巧、实战复盘','Guides and field notes'),'M14 3H5v18h14V8z M14 3v5h5 M9 12h6 M9 16h4'],
+    [Z('视频演示','Video'),Z('操作录屏、场景演示','Demos and walkthroughs'),'M5 4h14q3 0 3 3v10q0 3-3 3H5q-3 0-3-3V7q0-3 3-3z M10 8.5v7l6-3.5z'],
+    [Z('LOOP 模板','LOOP template'),Z('可复用的团队流程','Reusable workflows'),'M3 3h7v6H3z M14 15h7v6h-7z M6.5 9v6a3 3 0 0 0 3 3H14 M14 6h7 M17.5 2.5v7'],
+    [Z('其他作品','Other'),Z('插件、工具或新玩法','Plugins, tools and more'),'M12 3 22 8 12 13 2 8z M2 12l10 5 10-5 M2 16l10 5 10-5']
+  ];
+  const trigger = `<button type="button" class="lf-open" aria-haspopup="dialog">${ic('pen')}${Z('我要投稿', 'Contribute')}</button>`;
+  document.querySelector('.j-feed')?.insertAdjacentHTML('afterbegin', trigger);
+  const postEnd = document.querySelector('.bp-end');
+  const anchor = postEnd || document.querySelector('.j-subscribe');
+  anchor?.insertAdjacentHTML('beforebegin', `
+    <aside class="lf-invite${postEnd ? '' : ' j-wrap'}">
+      <div><small>LoopForge <i>Journal.</i></small>
+        <h2>${Z('你用 LoopForge 做了什么？', 'What have you built with LoopForge?')}</h2>
+        <p>${Z('写篇教程，录段视频，或分享一个团队正在用的 LOOP。', 'Share a tutorial, a video, or a LOOP your team uses.')}</p>
+      </div>
+      ${trigger}
+    </aside>`);
+
+  const dlg = document.createElement('dialog');
+  dlg.id = 'lf-contribute';
+  dlg.setAttribute('aria-labelledby', 'lf-title');
+  const iconPath = d => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
+  const sky = `<svg class="lf-sky" viewBox="0 0 380 260" fill="none" aria-hidden="true">
+    <path stroke="#BCC8FF" stroke-width="1.5" stroke-dasharray="4 6" stroke-linecap="round" d="M-10 184C70 165 158 86 104 80C59 76 60 199 216 76"/>
+    <g transform="translate(200 15) rotate(-10 55 45)">
+    <path fill="#fbfbff" d="M3 35 111 0 64 86 44 58 26 77 26 50Z"/>
+    <path fill="#97adff" d="m26 50 85-50-73 51-12 26z"/>
+    <path fill="#5063d3" d="m38 51 6 7-18 19z"/>
+    <path fill="#d2dcff" d="m38 51 73-51-47 86z"/></g>
+    <path fill="#c2d1ff" d="M0-7 1.5-1.5 7 0 1.5 1.5 0 7-1.5 1.5-7 0-1.5-1.5Z" transform="translate(159 38)"/>
+    <path fill="white" d="M319 82l1.4 5.6L326 89l-5.6 1.4L319 96l-1.4-5.6L312 89l5.6-1.4Z"/>
+    <g fill="#c1d5ff"><circle cx="43" cy="56" r="1.4"/><circle cx="184" cy="131" r="1.6"/><circle cx="344" cy="29" r="1.1"/><circle cx="67" cy="26" r=".9"/><circle cx="139" cy="72" r="1"/><circle cx="268" cy="116" r=".8"/></g></svg>`;
+  dlg.innerHTML = `<div class="lf-shell">
+    <div class="lf-poster"><div class="lf-wording">LoopForge <i>Journal.</i></div>
+    <h2>${Z('分享你的<br>LoopForge 实践','Share your<br>LoopForge story')}</h2>
+    <p>${Z('入选作品将在「社区案例」中展示，<br>保留你的署名和原作链接。','Selected work will appear in our community collection with your byline and a link to the original.')}</p>${sky}</div>
+    <div class="lf-side">
+      <button type="button" class="lf-close" aria-label="${U[L].close}">${ic('x')}</button>
+      <section class="lf-pick">
+      <div class="lf-kicker">${Z('投稿指南','SUBMISSION')}<span>GUIDE</span></div>
+      <h2 id="lf-title" tabindex="-1">${Z('你想分享什么？','What are you sharing?')}</h2>
+      <ul class="lf-grid">${types.map(([name, desc, d]) => `<li>${iconPath(d)}<strong>${name}</strong><small>${desc}</small></li>`).join('')}</ul>
+      <div class="lf-actions">
+        <a class="lf-primary" href="${survey}" target="_blank" rel="noopener noreferrer">${Z('腾讯问卷投稿','Tencent Survey')}${ic('out')}</a>
+        <a class="lf-pr" href="${compare}" target="_blank" rel="noopener noreferrer">${ghMark}${Z('直接提交 PR','Open a PR')}${ic('out')}</a>
+      </div>
+      <button type="button" class="lf-help">${Z('第一次提 PR？查看步骤','How to submit your first PR')}${ic('arrow')}</button>
+      </section>
+      <section class="lf-guide" hidden>
+        <button type="button" class="lf-back">${ic('back')}${Z('返回投稿方式','Back to submissions')}</button>
+        <h2 id="lf-pr-heading" tabindex="-1">${Z('通过 GitHub 投稿','Contribute on GitHub')}</h2>
+        <ol class="lf-steps">
+          <li><strong>${Z('Fork 网站仓库','Fork the site')}</strong>
+            <p><a href="${repo}/fork" target="_blank" rel="noopener noreferrer">Yanami-2K/loopforge-site${ic('out')}</a></p></li>
+          <li><strong>${Z('在新分支里写文章','Write your post on a new branch')}</strong>
+            <p>${Z('复制 <a href="'+repo+'/tree/main/blog" target="_blank" rel="noopener noreferrer">blog 下的文章目录</a>，重命名后编辑 <code>index.html</code>，图片放在 <code>img/</code>。','Copy a <a href="'+repo+'/tree/main/blog" target="_blank" rel="noopener noreferrer">blog directory</a>, rename it, edit <code>index.html</code> and add images to <code>img/</code>.')}</p></li>
+          <li><strong>${Z('更新文章索引和 RSS','Update the index and RSS')}</strong>
+            <p>${Z('更新 <code>blog/posts.json</code> 后，在根目录运行','Add an entry to <code>blog/posts.json</code>, then run from the project root')}</p>
+            <div class="lf-command"><code>python3 blog/build_feed.py</code><button type="button" aria-label="${Z('复制命令','Copy command')}" title="${Z('复制命令','Copy command')}">${ic('copy')}</button><span role="status"></span></div></li>
+          <li><strong>${Z('推送分支，提交 PR','Push your branch and open a PR')}</strong>
+            <p>${Z('选择跨 Fork 比较，目标分支设为 <code>main</code>。','Compare across forks and select <code>main</code> as the base branch.')}</p></li>
+        </ol>
+        <div class="lf-actions"><a class="lf-primary" href="${compare}" target="_blank" rel="noopener noreferrer">${ghMark}${Z('在 GitHub 上提交 PR','Open a PR on GitHub')}${ic('out')}</a></div>
+      </section>
+    </div></div>`;
+  body.append(dlg);
+  const find = selector => dlg.querySelector(selector);
+  function showGuide(show) {
+    find('.lf-pick').hidden = show;
+    find('.lf-guide').hidden = !show;
+    const heading = find(show ? '#lf-pr-heading' : '#lf-title');
+    dlg.setAttribute('aria-labelledby', heading.id);
+    dlg.scrollTop = 0;
+    if (dlg.open) heading.focus({preventScroll: true});
+  }
+  find('.lf-help').onclick = () => showGuide(true);
+  find('.lf-back').onclick = () => showGuide(false);
+
+  const copyButton = find('.lf-command button'), status = find('.lf-command span');
+  let resetCopy;
+  copyButton.onclick = async () => {
+    clearTimeout(resetCopy);
+    const code = find('.lf-command code');
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      copyButton.innerHTML = ic('check');
+      status.textContent = Z('已复制', 'Copied');
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = Z('已选中，请复制', 'Selected, copy manually');
+    }
+    resetCopy = setTimeout(() => {
+      copyButton.innerHTML = ic('copy');
+      status.textContent = '';
+    }, 1800);
+  };
+
+  find('.lf-close').onclick = () => dlg.close();
+  dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
+  dlg.onclose = () => {
+    showGuide(false);
+    if (location.hash === '#contribute') history.replaceState(history.state, '', location.pathname + location.search);
+  };
+  function open() {
+    if (dlg.open) return;
+    dlg.showModal();
+    showGuide(false);
+  }
+  document.querySelectorAll('.lf-open').forEach(button => { button.onclick = open; });
+  if (location.hash === '#contribute') open();
+}
+
 function boot(relang) {
   const keep = scrollY;
   chrome();
   if (document.getElementById('blog')) {
     loadPosts().then(() => {
       renderList();
+      setupContributions();
       if (relang) scrollTo(0, keep);
       else if (location.hash === '#rss-footer') document.getElementById('rss-footer').scrollIntoView();
     });
   } else {
     setupPost(relang);
+    setupContributions();
     reveal(document.querySelector('.bp'));
   }
   onScroll(); LF_NAV.stars();
 }
 
+addEventListener('hashchange', () => {
+  if (location.hash === '#contribute') document.querySelector('.lf-open')?.click();
+  else document.querySelector('#lf-contribute[open]')?.close();
+});
 addEventListener('scroll', onScroll, { passive: true });
 boot();
 })();
